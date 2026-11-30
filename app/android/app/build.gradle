@@ -16,7 +16,7 @@ if (keyPropsFile.exists()) {
 
 android {
     namespace = "com.synapexa.animal_book_ar"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -31,7 +31,7 @@ android {
     defaultConfig {
         applicationId = "com.synapexa.yallabook"
         minSdk = 24 // Play automatic protection needs 24+ (Firebase needs 23+)
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36 // Play requires 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
