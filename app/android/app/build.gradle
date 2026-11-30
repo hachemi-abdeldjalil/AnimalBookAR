@@ -30,7 +30,7 @@ android {
 
     defaultConfig {
         applicationId = "com.synapexa.yallabook"
-        minSdk = 23 // Firebase (Firestore) needs 23+
+        minSdk = 24 // Play automatic protection needs 24+ (Firebase needs 23+)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
