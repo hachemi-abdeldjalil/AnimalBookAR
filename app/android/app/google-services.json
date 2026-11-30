@@ -37,6 +37,57 @@
             {
               "client_id": "295967345525-4ep8l3ap09qi95alvivp419hhsec4c7e.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "295967345525-aetr5836sa88rq1qg2fk4q1kbu13uh4a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.synapexa.animalBookAr"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295967345525:android:0eefdb85107587a3ada13c",
+        "android_client_info": {
+          "package_name": "com.synapexa.yallabook"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295967345525-ntilsskgbpgdil8m9ubr3fq5sm5m4ih6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.synapexa.yallabook",
+            "certificate_hash": "9128425850d08522251769a062873e0e179744d4"
+          }
+        },
+        {
+          "client_id": "295967345525-4ep8l3ap09qi95alvivp419hhsec4c7e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKYOxNs6GarPPt6md4jUXZ6r9aN-Ty-cc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295967345525-4ep8l3ap09qi95alvivp419hhsec4c7e.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "295967345525-aetr5836sa88rq1qg2fk4q1kbu13uh4a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.synapexa.animalBookAr"
+              }
             }
           ]
         }

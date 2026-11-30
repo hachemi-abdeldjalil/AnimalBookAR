@@ -93,7 +93,7 @@ the right behaviour.
 
 | Path | What |
 |---|---|
-| `app/` | Flutter app (`com.synapexa.animal_book_ar`): `lib/screens/` (welcome, home, animal sheet, AR, page), `lib/widgets/zoo_path.dart`, `lib/progress.dart`, `lib/l10n.dart` (all UI text, 3 languages) |
+| `app/` | Flutter app (`com.synapexa.yallabook`): `lib/screens/` (welcome, home, animal sheet, AR, page), `lib/widgets/zoo_path.dart`, `lib/progress.dart`, `lib/l10n.dart` (all UI text, 3 languages) |
 | `app/assets/thumbs/` | Round photos for the zoo path (made by `make_pages.py`) |
 | `app/assets/fonts/` | Poppins and Tajawal (Arabic), SIL Open Font License |
 | `app/assets/ar/` | AR page: `index.html`, `ar.js`, `ar.css`, `animals.json`, `targets.mind`, models, sounds, page JPEGs, vendored MindAR + three.js |

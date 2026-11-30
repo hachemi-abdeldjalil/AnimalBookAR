@@ -1,4 +1,4 @@
-// Firebase settings for Animal Book AR (project animal-book-ar).
+// Firebase settings for Yalla Book (project animal-book-ar).
 // Made from android/app/google-services.json and ios/Runner/GoogleService-Info.plist.
 // These identify the app to Firebase; they are not secrets (security comes
 // from the Firestore rules in firestore.rules).
@@ -13,7 +13,7 @@ class DefaultFirebaseOptions {
 
   static const android = FirebaseOptions(
     apiKey: 'AIzaSyBKYOxNs6GarPPt6md4jUXZ6r9aN-Ty-cc',
-    appId: '1:295967345525:android:270e1e8ed03efc9fada13c',
+    appId: '1:295967345525:android:0eefdb85107587a3ada13c',
     messagingSenderId: '295967345525',
     projectId: 'animal-book-ar',
     storageBucket: 'animal-book-ar.firebasestorage.app',
