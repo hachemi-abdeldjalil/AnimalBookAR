@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yalla Book – Print the books</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 6px}
+.books a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.books b{display:block;font-size:17px}.books span{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><div><h1>Print the books</h1><div class="muted">Imprimer les livres · اطبع الكتب</div></div></header>
+<nav><a href="index.html">Yalla Book</a><a href="privacy.html">Privacy policy</a></nav>
+
+<section>
+<p>Yalla Book comes alive when the phone's camera sees a page of the book. Print the books below on A4 paper (colour is best), open the app, choose the book and tap the camera button.</p>
+<p lang="fr">Imprimez les livres en A4 (en couleur de préférence), ouvrez l'application, choisissez le livre et touchez le bouton caméra.</p>
+<p lang="ar" dir="rtl">اطبع الكتب على ورق A4 (بالألوان أفضل)، افتح التطبيق، اختر الكتاب واضغط زر الكاميرا.</p>
+<div class="books">
+<a href="books/animals.pdf"><b>Animals</b><span>Animaux · الحيوانات · 6 MB</span></a>
+<a href="books/cars.pdf"><b>Cars and trucks</b><span>Voitures et camions · السيارات · 4 MB</span></a>
+<a href="books/letters_ar.pdf"><b>Arabic letters</b><span>Lettres arabes · الحروف العربية · 7 MB</span></a>
+<a href="books/colors.pdf"><b>Colours</b><span>Couleurs · الألوان · 2 MB</span></a>
+<a href="books/algeria.pdf"><b>Algeria</b><span>Algérie · الجزائر · 4 MB</span></a>
+<a href="books/shapes.pdf"><b>Shapes</b><span>Formes · الأشكال · 2 MB</span></a>
+<a href="books/numbers.pdf"><b>Numbers</b><span>Nombres · الأرقام · 2 MB</span></a>
+</div>
+<p class="muted">The pages can also be shown on a second screen (a computer or tablet) instead of printing. Photo credits are printed on each page.</p>
+</section>
+</main>
+</body>
+</html>

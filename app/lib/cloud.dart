@@ -73,6 +73,23 @@ class Cloud extends ChangeNotifier {
         await FirebaseAuth.instance.signOut();
       });
 
+  /// Deletes the family's synced data and the parent account. Progress stays on this phone.
+  Future<void> deleteAccount() => _guard(() async {
+        final u = FirebaseAuth.instance.currentUser;
+        if (u == null) return;
+        await _sub?.cancel();
+        _sub = null;
+        final kids = await _children.get();
+        for (final d in kids.docs) {
+          await d.reference.delete();
+        }
+        await FirebaseFirestore.instance.collection('users').doc(u.uid).delete();
+        await u.delete();
+        try {
+          await GoogleSignIn().signOut();
+        } catch (_) {}
+      });
+
   /// Runs an auth call; keeps a readable error for the parents' page.
   Future<void> _guard(Future<void> Function() call) async {
     lastError = null;

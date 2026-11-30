@@ -1,11 +1,13 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../cloud.dart';
 import '../l10n.dart';
 import '../progress.dart';
 import '../ui.dart';
+import 'credits_screen.dart';
 import 'home_screen.dart' show brand;
 
 /// Asks a small sum children usually can't do yet, then opens [ParentsScreen].
@@ -91,6 +93,8 @@ class ParentsScreen extends StatelessWidget {
               AppCard(child: _AccountCard(progress: progress, cloud: cloud)),
               SectionLabel(s.settings),
               AppCard(child: _Settings(progress: progress)),
+              SectionLabel(s.about),
+              AppCard(padding: const EdgeInsets.symmetric(vertical: 4), child: _AboutCard(s: s)),
             ].indexed)
               FadeSlideIn(delay: Duration(milliseconds: 40 * i), child: w),
           ]),
@@ -255,6 +259,44 @@ class _Settings extends StatelessWidget {
   }
 }
 
+/// The printable books, the credits (the photo, sound and model licences ask for them) and the privacy policy.
+class _AboutCard extends StatelessWidget {
+  const _AboutCard({required this.s});
+  final S s;
+
+  static const site = 'https://hachemi-abdeldjalil.github.io/AnimalBookAR';
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      ListTile(
+        key: const Key('print-books'),
+        leading: const Icon(Icons.print_rounded, color: AppColors.brand),
+        title: Text(s.printBooks, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(s.printBooksSub),
+        trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+        onTap: () => InAppBrowser.openWithSystemBrowser(url: WebUri('$site/print.html')),
+      ),
+      ListTile(
+        key: const Key('credits'),
+        leading: const Icon(Icons.favorite_border_rounded, color: AppColors.brand),
+        title: Text(s.credits, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(s.creditsSub),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CreditsScreen(s: s))),
+      ),
+      ListTile(
+        key: const Key('privacy'),
+        leading: const Icon(Icons.shield_outlined, color: AppColors.brand),
+        title: Text(s.privacyPolicy, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(s.privacySub),
+        trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+        onTap: () => InAppBrowser.openWithSystemBrowser(url: WebUri('$site/privacy.html')),
+      ),
+    ]);
+  }
+}
+
 class _AccountCard extends StatelessWidget {
   const _AccountCard({required this.progress, required this.cloud});
   final Progress progress;
@@ -294,11 +336,36 @@ class _AccountCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 6),
               child: Text(s.authError(error), style: const TextStyle(color: Colors.red))),
         const SizedBox(height: 10),
-        OutlinedButton.icon(
-            key: const Key('sign-out'),
-            onPressed: c.signOut,
-            icon: const Icon(Icons.logout_rounded),
-            label: Text(s.signOut)),
+        Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          OutlinedButton.icon(
+              key: const Key('sign-out'),
+              onPressed: c.signOut,
+              icon: const Icon(Icons.logout_rounded),
+              label: Text(s.signOut)),
+          TextButton(
+            key: const Key('delete-account'),
+            style: TextButton.styleFrom(foregroundColor: Colors.red.shade700),
+            onPressed: () async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(s.deleteAccount),
+                  content: Text(s.deleteAccountBody),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(s.cancel)),
+                    FilledButton(
+                      style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+                      onPressed: () => Navigator.of(ctx).pop(true),
+                      child: Text(s.delete),
+                    ),
+                  ],
+                ),
+              );
+              if (ok == true) await c.deleteAccount();
+            },
+            child: Text(s.deleteAccount),
+          ),
+        ]),
       ]);
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

@@ -99,7 +99,8 @@ def main():
             " flutter_tts, MIT; gal, BSD-3-Clause",
             ""]
     (ROOT / "CREDITS.md").write_text("\n".join(out))
-    print("wrote CREDITS.md")
+    (ROOT / "app" / "assets" / "credits.md").write_text("\n".join(out))  # shown on the Credits screen
+    print("wrote CREDITS.md and app/assets/credits.md")
 
 
 if __name__ == "__main__":
