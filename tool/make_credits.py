@@ -79,7 +79,7 @@ def main():
     out.extend(["## 3D models", "", "| Item | Author | Licence | Source |", "|---|---|---|---|"])
     for a in animals:
         if any(a["model"].startswith(f"books/{b}/") for b in ("letters_ar", "colors", "algeria")):
-            out.append(f"| {a['en']} | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |")
+            out.append(f"| {a['en']} | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |")
             continue
         model = Path(a["model"]).name
         who, lic, src = MODELS.get(model, QUATERNIUS)

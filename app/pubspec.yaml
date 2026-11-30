@@ -1,5 +1,5 @@
 name: animal_book_ar
-description: "Animal Book AR: point the camera at a book page and a 3D animal comes to life."
+description: "Yalla Book: point the camera at a book page and it comes to life in 3D."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -80,6 +80,7 @@ flutter:
     - assets/ar/vendor/three/addons/loaders/
     - assets/ar/vendor/three/addons/utils/
     - assets/thumbs/
+    - assets/brand/
     - assets/ar/books/cars/
     - assets/ar/books/cars/models/
     - assets/ar/books/cars/sounds/

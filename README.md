@@ -1,4 +1,4 @@
-# Animal Book AR (MVP)
+# Yalla Book (formerly Animal Book AR)
 
 A phone app for children: point the camera at an animal page in the book and a
 3D animated animal appears standing on the page. It plays the animal's sound,
@@ -41,7 +41,7 @@ flamingo, a big tree for the parrot, a nest for the stork), drawn in code
   shake. Diets are in `animals.json` (`eats`), foods in `ar.js` (`FOODS`).
 - **AR photo:** the 📸 button saves the camera picture, the 3D animal and a frame
   with the child's name and the animal's names to the gallery, in an
-  "Animal Book AR" album (gal).
+  "Yalla Book" album (gal).
 
 ## Parents, accounts and games
 

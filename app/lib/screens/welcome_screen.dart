@@ -59,13 +59,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             child: Column(children: [
               Row(children: [
                 Container(
-                  padding: const EdgeInsets.all(9),
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
-                  child: const Icon(Icons.auto_stories_rounded, color: AppColors.brand, size: 26),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset('assets/brand/app_icon.png', width: 44, height: 44),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
-                  child: Text('Animal Book AR',
+                  child: Text('Yalla Book',
                       style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                 ),
               ]),

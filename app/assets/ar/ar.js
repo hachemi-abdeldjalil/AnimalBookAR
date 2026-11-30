@@ -1,4 +1,4 @@
-// Animal Book AR: camera screen.
+// Yalla Book: camera screen.
 // MindAR finds a book page in the camera image; three.js draws the matching
 // animated animal standing on the page. Touch gestures turn, tip, resize and
 // move it. Body parts (head, tail, wings...) show as dots; aim the target in
@@ -55,7 +55,7 @@ const TEXT = {
     sound: 'Sound', move: 'Move', hold: 'Hold', page: 'Page', reset: 'Reset',
     find: 'Find {p}!', wrong: "That's {p}. Try again!", right: "Bravo! That's {p}!", quizDone: 'Quiz done! 🎉',
     newAnimal: 'New animal! +1 ★', newPart: '+1 ★', levelUp: 'Level {n} unlocked!', allDone: 'All levels done! 🏆',
-    cameraOff: 'Camera permission is off. Allow the camera for Animal Book AR, then try again.',
+    cameraOff: 'Camera permission is off. Allow the camera for Yalla Book, then try again.',
     cameraFail: 'The camera could not start. Close other camera apps and try again.',
     loadFail: 'Something went wrong while loading: ',
     // vehicles ("…V" replaces the key in a vehicle book)
@@ -87,7 +87,7 @@ const TEXT = {
     sound: 'Son', move: 'Bouger', hold: 'Tenir', page: 'Page', reset: 'Remettre',
     find: 'Trouve {p} !', wrong: "Ça, c'est {p}. Essaie encore !", right: "Bravo ! C'est {p} !", quizDone: 'Quiz fini ! 🎉',
     newAnimal: 'Nouvel animal ! +1 ★', newPart: '+1 ★', levelUp: 'Niveau {n} débloqué !', allDone: 'Tous les niveaux sont finis ! 🏆',
-    cameraOff: "La caméra n'est pas autorisée. Autorise-la pour Animal Book AR, puis réessaie.",
+    cameraOff: "La caméra n'est pas autorisée. Autorise-la pour Yalla Book, puis réessaie.",
     cameraFail: "La caméra n'a pas pu démarrer. Ferme les autres applis photo et réessaie.",
     loadFail: 'Erreur au chargement : ',
     feedV: 'Aider', yumV: 'Merci ! {f} !', noThanksV: "{f} ? Je n'en ai pas besoin !", fullV: 'Tout est prêt ! 🎉',
@@ -1132,7 +1132,7 @@ async function main() {
     g.font = '900 26px -apple-system, Roboto, "Noto Sans Arabic", sans-serif';
     g.fillText(title, W / 2, by + 34, bw - 20);
     g.fillStyle = '#5a4a3c'; g.font = '700 15px -apple-system, Roboto, "Noto Sans Arabic", sans-serif';
-    g.fillText(`${sub} · Animal Book AR`, W / 2, by + 60, bw - 20);
+    g.fillText(`${sub} · Yalla Book`, W / 2, by + 60, bw - 20);
 
     $('flash').classList.remove('hidden');
     setTimeout(() => $('flash').classList.add('hidden'), 520);

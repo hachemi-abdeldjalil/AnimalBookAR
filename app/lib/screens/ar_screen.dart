@@ -137,7 +137,7 @@ class _ArScreenState extends State<ArScreen> with WidgetsBindingObserver {
         return {'saved': false, 'reason': 'permission'};
       }
       final bytes = base64Decode(dataUrl.substring(dataUrl.indexOf(',') + 1));
-      await Gal.putImageBytes(bytes, album: 'Animal Book AR');
+      await Gal.putImageBytes(bytes, album: 'Yalla Book');
       HapticFeedback.mediumImpact();
       return {'saved': true};
     } catch (e) {

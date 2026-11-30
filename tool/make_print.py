@@ -160,7 +160,7 @@ def back(book, items):
   <div class="dots"></div>
   <h3>In this book · Dans ce livre · <span class="ar">في هذا الكتاب</span></h3>
   <div class="grid">{cells}</div>
-  <div class="foot">Animal Book AR · Photo, sound and model credits: see CREDITS.md in the app</div>
+  <div class="foot">Yalla Book · Photo, sound and model credits: see CREDITS.md in the app</div>
 </section>"""
 
 
