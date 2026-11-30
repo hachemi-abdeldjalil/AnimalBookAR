@@ -32,7 +32,7 @@ class AnimalBookApp extends StatelessWidget {
       builder: (context, _) {
         final lang = progress.lang;
         return MaterialApp(
-          title: 'Animal Book AR',
+          title: 'Yalla Book',
           debugShowCheckedModeBanner: false,
           locale: lang.locale,
           supportedLocales: [for (final l in Lang.values) l.locale],

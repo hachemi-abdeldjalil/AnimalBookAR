@@ -1,4 +1,4 @@
-# Animal Book AR (MVP)
+# Yalla Book (formerly Animal Book AR)
 
 A phone app for children: point the camera at an animal page in the book and a
 3D animated animal appears standing on the page. It plays the animal's sound,
@@ -41,7 +41,7 @@ flamingo, a big tree for the parrot, a nest for the stork), drawn in code
   shake. Diets are in `animals.json` (`eats`), foods in `ar.js` (`FOODS`).
 - **AR photo:** the 📸 button saves the camera picture, the 3D animal and a frame
   with the child's name and the animal's names to the gallery, in an
-  "Animal Book AR" album (gal).
+  "Yalla Book" album (gal).
 
 ## Parents, accounts and games
 
@@ -93,7 +93,7 @@ the right behaviour.
 
 | Path | What |
 |---|---|
-| `app/` | Flutter app (`com.synapexa.animal_book_ar`): `lib/screens/` (welcome, home, animal sheet, AR, page), `lib/widgets/zoo_path.dart`, `lib/progress.dart`, `lib/l10n.dart` (all UI text, 3 languages) |
+| `app/` | Flutter app (`com.synapexa.yallabook`): `lib/screens/` (welcome, home, animal sheet, AR, page), `lib/widgets/zoo_path.dart`, `lib/progress.dart`, `lib/l10n.dart` (all UI text, 3 languages) |
 | `app/assets/thumbs/` | Round photos for the zoo path (made by `make_pages.py`) |
 | `app/assets/fonts/` | Poppins and Tajawal (Arabic), SIL Open Font License |
 | `app/assets/ar/` | AR page: `index.html`, `ar.js`, `ar.css`, `animals.json`, `targets.mind`, models, sounds, page JPEGs, vendored MindAR + three.js |

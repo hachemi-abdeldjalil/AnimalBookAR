@@ -114,55 +114,55 @@ publishing.
 | Tractor | Poly by Google | CC BY 3.0 | [Poly Pizza](https://poly.pizza/m/5TGoA5N14c5) |
 | Truck | Quaternius | CC0 1.0 | [Poly Pizza](https://poly.pizza/m/cXw6oiFtZ8) |
 | Motorcycle | AliceCassie | CC0 1.0 | [Poly Pizza](https://poly.pizza/m/j20srJUjpB) |
-| Alif · Lion | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Baa · Cow | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Taa · Apple | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Thaa · Fox | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Jiim · Camel | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Haa · Horse | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Khaa · Sheep | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Daal · Bear | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Thaal · Corn | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Raa · Pomegranate | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Zaay · Giraffe | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Siin · Car | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Shiin · Truck | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Saad · Falcon | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Daad · Frog | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Taa · Airplane | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Thaa · Gazelle | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Ayn · Sparrow | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Ghayn · Cloud | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Faa · Elephant | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Qaaf · Cat | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Kaaf · Dog | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Laam · Stork | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Miim · Banana | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Nuun · Bee | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Haa · Hoopoe | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Waaw · Rose | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Yaa · Dove | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Red | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Orange | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Yellow | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Green | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Blue | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Purple | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Pink | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Brown | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Black | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| White | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Flag of Algeria | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Maqam Echahid | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Djamaa El Djazair | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Casbah of Algiers | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Timgad | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Ghardaïa | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Tassili n'Ajjer | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Date palm | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
+| Alif · Lion | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Baa · Cow | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Taa · Apple | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Thaa · Fox | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Jiim · Camel | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Haa · Horse | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Khaa · Sheep | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Daal · Bear | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Thaal · Corn | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Raa · Pomegranate | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Zaay · Giraffe | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Siin · Car | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Shiin · Truck | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Saad · Falcon | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Daad · Frog | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Taa · Airplane | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Thaa · Gazelle | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Ayn · Sparrow | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Ghayn · Cloud | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Faa · Elephant | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Qaaf · Cat | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Kaaf · Dog | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Laam · Stork | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Miim · Banana | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Nuun · Bee | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Haa · Hoopoe | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Waaw · Rose | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Yaa · Dove | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Red | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Orange | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Yellow | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Green | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Blue | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Purple | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Pink | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Brown | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Black | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| White | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Flag of Algeria | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Maqam Echahid | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Djamaa El Djazair | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Casbah of Algiers | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Timgad | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Ghardaïa | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Tassili n'Ajjer | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Date palm | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
 | Fennec | Model by PixelMannen (CC0); rigging and animation by tomkranis; glTF conversion by @AsoboStudio and @scurest | CC BY 4.0 | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox) |
-| Couscous | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
-| Mint tea | Animal Book AR, built in code by `tool/make_shapes.py` | same as the app | |
+| Couscous | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
+| Mint tea | Yalla Book, built in code by `tool/make_shapes.py` | same as the app | |
 | Circle | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | Square | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | Triangle | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |

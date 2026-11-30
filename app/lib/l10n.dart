@@ -25,7 +25,7 @@ class S {
 
   String _t(String en, String fr, String ar) => switch (lang) { Lang.en => en, Lang.fr => fr, Lang.ar => ar };
 
-  String get appTitle => _t('Animal Book', 'Le livre des animaux', 'كتاب الحيوانات');
+  String get appTitle => _t('Yalla Book', 'Yalla Book', 'يلا كتاب');
   String hello(String name) => _t('Hello, $name', 'Bonjour, $name', 'مرحبًا يا $name');
   String get explorer => _t('explorer', 'explorateur', 'مستكشف');
   String get nextMission => _t('Next mission', 'Prochaine mission', 'المهمة التالية');
@@ -87,8 +87,8 @@ class S {
   String get notMet =>
       _t('Not met yet: scan its page', 'Pas encore découvert : scanne sa page', 'لم تتعرف عليه بعد: امسح صفحته');
   String get showPageHint => _t(
-      'Point another phone with Animal Book AR at this page, or print the book.',
-      'Pointe un autre téléphone avec Animal Book AR vers cette page, ou imprime le livre.',
+      'Point another phone with Yalla Book at this page, or print the book.',
+      'Pointe un autre téléphone avec Yalla Book vers cette page, ou imprime le livre.',
       'وجّه هاتفًا آخر فيه التطبيق نحو هذه الصفحة، أو اطبع الكتاب.');
 
   // Welcome
@@ -123,8 +123,8 @@ class S {
   String get letsGo => _t('Let\'s go', 'C\'est parti', 'هيا بنا');
 
   // AR screen
-  String get needCamera => _t('Animal Book AR needs the camera to see the book.',
-      'Animal Book AR a besoin de la caméra pour voir le livre.', 'يحتاج التطبيق إلى الكاميرا لرؤية الكتاب.');
+  String get needCamera => _t('Yalla Book needs the camera to see the book.',
+      'Yalla Book a besoin de la caméra pour voir le livre.', 'يحتاج التطبيق إلى الكاميرا لرؤية الكتاب.');
   String get tryAgain => _t('Try again', 'Réessayer', 'حاول مرة أخرى');
   String get openSettings => _t('Open settings', 'Ouvrir les réglages', 'فتح الإعدادات');
   String get back => _t('Back', 'Retour', 'رجوع');

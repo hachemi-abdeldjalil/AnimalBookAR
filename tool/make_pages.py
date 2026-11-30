@@ -87,7 +87,7 @@ def page_html(a, num, credit):
     <p>{ICON} {e(a['fact_fr'])}</p>
     <p class="far">{e(a['fact_ar'])} {ICON}</p>
   </div>
-  <div class="foot"><span>Point the Animal Book AR app at this page ({e(BOOK.cfg["en"])})</span><span>Photo: {e(credit)}</span></div>
+  <div class="foot"><span>Point the Yalla Book app at this page ({e(BOOK.cfg["en"])})</span><span>Photo: {e(credit)}</span></div>
 </section>"""
 
 
@@ -145,7 +145,7 @@ def letter_page(a, num, credit, photo):
     <p>{ICON} {e(a['fact_fr'])}</p>
     <p class="far">{e(a['fact_ar'])} {ICON}</p>
   </div>
-  <div class="foot"><span>Point the Animal Book AR app at this page ({e(BOOK.cfg["en"])})</span><span>Photo: {e(credit)}</span></div>
+  <div class="foot"><span>Point the Yalla Book app at this page ({e(BOOK.cfg["en"])})</span><span>Photo: {e(credit)}</span></div>
 </section>"""
 
 
@@ -172,7 +172,7 @@ def color_page(a, num):
     <p>{ICON} {e(a['fact_fr'])}</p>
     <p class="far">{e(a['fact_ar'])} {ICON}</p>
   </div>
-  <div class="foot"><span>Point the Animal Book AR app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Animal Book AR</span></div>
+  <div class="foot"><span>Point the Yalla Book app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Yalla Book</span></div>
 </section>"""
 
 
@@ -249,7 +249,7 @@ def shape_page(a, num):
     <p>{ICON} {e(a['fact_fr'])}</p>
     <p class="far">{e(a['fact_ar'])} {ICON}</p>
   </div>
-  <div class="foot"><span>Point the Animal Book AR app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Animal Book AR</span></div>
+  <div class="foot"><span>Point the Yalla Book app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Yalla Book</span></div>
 </section>"""
 
 
@@ -272,7 +272,7 @@ def number_page(a, num):
     <p>{ICON} {e(a['fact_fr'])}</p>
     <p class="far">{e(a['fact_ar'])} {ICON}</p>
   </div>
-  <div class="foot"><span>Point the Animal Book AR app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Animal Book AR</span></div>
+  <div class="foot"><span>Point the Yalla Book app at this page ({e(BOOK.cfg["en"])})</span><span>Pictures: Yalla Book</span></div>
 </section>"""
 
 
