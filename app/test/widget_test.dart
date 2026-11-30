@@ -136,6 +136,20 @@ void main() {
     expect(find.text('Accounts are not available right now (no connection).'), findsOneWidget); // no Firebase in tests
     expect(find.text('Yahia'), findsWidgets);
 
+    // About: the credits list the people behind the photos
+    await tester.scrollUntilVisible(find.byKey(const Key('credits')), 300);
+    expect(find.byKey(const Key('privacy')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('credits')));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.text('Credits and licences'), findsOneWidget);
+    expect(find.textContaining('Alvesgaspar', findRichText: true), findsOneWidget); // the horse photo
+    await tester.pageBack();
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
     await tester.pageBack();
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 300));

@@ -81,6 +81,7 @@ flutter:
     - assets/ar/vendor/three/addons/utils/
     - assets/thumbs/
     - assets/brand/
+    - assets/credits.md
     - assets/ar/books/cars/
     - assets/ar/books/cars/models/
     - assets/ar/books/cars/sounds/

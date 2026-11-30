@@ -157,6 +157,20 @@ class S {
       'Accounts are not available right now (no connection).',
       'Les comptes ne sont pas disponibles pour le moment (pas de connexion).',
       'الحسابات غير متاحة حاليًا (لا يوجد اتصال).');
+  String get about => _t('About', 'À propos', 'حول التطبيق');
+  String get printBooks => _t('Print the books', 'Imprimer les livres', 'اطبع الكتب');
+  String get printBooksSub => _t('Free PDFs to print on A4 paper', 'PDF gratuits à imprimer en A4', 'ملفات PDF مجانية للطباعة على ورق A4');
+  String get credits => _t('Credits and licences', 'Crédits et licences', 'الحقوق والتراخيص');
+  String get creditsSub => _t('The photos, sounds and 3D models, and who made them',
+      'Les photos, sons et modèles 3D, et leurs auteurs', 'الصور والأصوات والنماذج ثلاثية الأبعاد وأصحابها');
+  String get privacyPolicy => _t('Privacy policy', 'Politique de confidentialité', 'سياسة الخصوصية');
+  String get privacySub => _t('No ads. The camera picture never leaves the phone.',
+      'Sans publicité. L\'image de la caméra ne quitte jamais le téléphone.', 'بلا إعلانات. صورة الكاميرا لا تغادر الهاتف أبدًا.');
+  String get deleteAccount => _t('Delete account', 'Supprimer le compte', 'حذف الحساب');
+  String get deleteAccountBody => _t(
+      'This deletes your parent account and the progress saved online. Progress on this phone stays.',
+      'Cela supprime votre compte parent et la progression enregistrée en ligne. La progression sur ce téléphone reste.',
+      'سيُحذف حساب الوالدين والتقدّم المحفوظ على الإنترنت. يبقى التقدّم على هذا الهاتف.');
   String authError(String code) => switch (code) {
         'invalid-email' =>
           _t('That email address is not valid.', 'Cette adresse e-mail n\'est pas valide.', 'عنوان البريد غير صالح.'),
@@ -168,6 +182,9 @@ class S {
             'Un compte utilise déjà cet e-mail. Connectez-vous.', 'هذا البريد مستخدم. سجّل الدخول بدلًا من ذلك.'),
         'weak-password' =>
           _t('Choose a longer password.', 'Choisissez un mot de passe plus long.', 'اختر كلمة مرور أطول.'),
+        'requires-recent-login' => _t('For safety, sign out, sign in again, then delete the account.',
+            'Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez le compte.',
+            'للأمان، سجّل الخروج ثم الدخول من جديد، ثم احذف الحساب.'),
         'network-request-failed' =>
           _t('No internet connection.', 'Pas de connexion Internet.', 'لا يوجد اتصال بالإنترنت.'),
         _ => _t('That didn\'t work. Try again.', 'Ça n\'a pas marché. Réessayez.', 'لم ينجح ذلك. حاول مرة أخرى.'),
