@@ -11,3 +11,4 @@ app/ios/build/
 book/pages300/
 book/*/pages300/
 book/printshop/*/
+book/cards/*/

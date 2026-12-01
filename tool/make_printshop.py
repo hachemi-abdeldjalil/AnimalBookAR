@@ -119,10 +119,10 @@ CSS = mp.CSS.replace("@page { size: A4; margin: 0; }", f"@page {{ size: {PAGE_W}
 """
 
 
-def marks():
+def marks(slug=SLUG, trim_w=TRIM_W, trim_h=TRIM_H, bleed=BLEED):
     """Crop marks at the four trim corners, in the slug, kept clear of the bleed."""
-    t, gap, L = 0.25, BLEED + 0.5, SLUG - BLEED - 1.0  # line thickness, clearance from trim, length
-    x0, y0, x1, y1 = SLUG, SLUG, SLUG + TRIM_W, SLUG + TRIM_H
+    t, gap, L = 0.25, bleed + 0.5, slug - bleed - 1.0  # line thickness, clearance from trim, length
+    x0, y0, x1, y1 = slug, slug, slug + trim_w, slug + trim_h
     out = []
     for x, y, sx, sy in [(x0, y0, -1, -1), (x1, y0, 1, -1), (x0, y1, -1, 1), (x1, y1, 1, 1)]:
         # horizontal mark (along the trim line y), outside the bleed
@@ -245,24 +245,25 @@ def render_pdf(sheets, style, out_rgb, tmp):
                    check=True, capture_output=True, timeout=600)
 
 
-def to_cmyk(src, dst):
+def to_cmyk(src, dst, geometry=(SLUG, TRIM_W, TRIM_H, BLEED)):
     """CMYK for the press, with TrimBox/BleedBox on every page; pictures keep their resolution."""
     subprocess.run([GS, "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6",
                     "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK", "-dPDFSETTINGS=/prepress",
                     "-dDownsampleColorImages=false", "-dDownsampleGrayImages=false", "-dAutoFilterColorImages=false",
                     "-dColorImageFilter=/DCTEncode", "-dJPEGQ=92", "-dAutoRotatePages=/None",
                     f"-sOutputFile={dst}", str(src)], check=True, timeout=900)
-    set_boxes(dst)
+    if geometry:
+        set_boxes(dst, *geometry)
 
 
-def set_boxes(pdf):
-    """TrimBox (the A4 page) and BleedBox (3 mm more) on every page, so prepress software knows where to cut."""
-    s, b = SLUG * PT, (SLUG - BLEED) * PT
+def set_boxes(pdf, slug=SLUG, trim_w=TRIM_W, trim_h=TRIM_H, bleed=BLEED):
+    """TrimBox (the finished page) and BleedBox (3 mm more) on every page, so prepress software knows where to cut."""
+    s, b = slug * PT, (slug - bleed) * PT
     r = PdfReader(str(pdf))
     w = PdfWriter(clone_from=r)
     for page in w.pages:
-        page.trimbox = RectangleObject([s, s, (SLUG + TRIM_W) * PT, (SLUG + TRIM_H) * PT])
-        page.bleedbox = RectangleObject([b, b, (SLUG + TRIM_W + BLEED) * PT, (SLUG + TRIM_H + BLEED) * PT])
+        page.trimbox = RectangleObject([s, s, (slug + trim_w) * PT, (slug + trim_h) * PT])
+        page.bleedbox = RectangleObject([b, b, (slug + trim_w + bleed) * PT, (slug + trim_h + bleed) * PT])
     with open(pdf, "wb") as f:
         w.write(f)
 
