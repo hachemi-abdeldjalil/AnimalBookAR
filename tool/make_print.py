@@ -109,7 +109,7 @@ def cover(book, items):
     return f"""
 <section class="sheet cover">
   <div class="dots"></div>
-  <div class="brand">ANIMAL BOOK AR</div>
+  <div class="brand">YALLA BOOK · يلا كتاب</div>
   <div class="title">
     <h1>{e(book['en'])}</h1>
     <div class="langs"><span>{e(book['fr'])}</span><span class="ar">{e(book['ar'])}</span></div>
