@@ -13,6 +13,7 @@ Needs Google Chrome in /Applications.
 import html
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -34,6 +35,9 @@ THUMB_FOCUS = {"horse": (0.38, 0.5), "fox": (0.62, 0.45), "flamingo": (0.5, 0.5)
 # A4 at 96 CSS px per inch is 794 x 1123. Screenshots use a 1.5625 scale
 # factor, giving 1240 x 1754 PNGs (150 dpi).
 PAGE_W, PAGE_H, SCALE = 794, 1123, 1.5625
+# --print300: render the same pages again at 300 dpi for the print shop (book/.../pages300/),
+# leaving the camera targets, app images and thumbnails untouched.
+PRINT300 = "--print300" in sys.argv
 
 CSS = """
 @page { size: A4; margin: 0; }
@@ -329,6 +333,13 @@ def main():
         sections.append(sec)
         f = tmp / f"{a['id']}.html"
         f.write_text(doc(sec))
+        if PRINT300:
+            hi = BOOK.pages.parent / "pages300"
+            hi.mkdir(exist_ok=True)
+            chrome(f"--window-size={PAGE_W},{PAGE_H}", f"--force-device-scale-factor={SCALE * 2}",
+                   f"--screenshot={hi / (a['id'] + '.png')}", f.as_uri())
+            print("print page", (hi / (a['id'] + '.png')).relative_to(ROOT))
+            continue
         out = BOOK.pages / f"{a['id']}.png"
         chrome(f"--window-size={PAGE_W},{PAGE_H}", f"--force-device-scale-factor={SCALE}",
                f"--screenshot={out}", f.as_uri())
@@ -339,6 +350,8 @@ def main():
         if BOOK.kind not in ("letters", "colors", "shapes", "numbers"):  # those thumbnails come from make_shapes.py
             make_thumb(a["id"])
         print("page", out.relative_to(ROOT))
+    if PRINT300:
+        return
     book = tmp / "book.html"
     book.write_text(doc("".join(sections)))
     pdf = BOOK.pdf

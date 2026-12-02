@@ -6,3 +6,9 @@ tool/.chrome-profile-shapes/
 tool/.chrome-profile-stickers/
 book/print/
 app/ios/build/
+
+# 300 dpi page renders for the print shop (tool/make_pages.py --print300)
+book/pages300/
+book/*/pages300/
+book/printshop/*/
+book/cards/*/
