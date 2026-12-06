@@ -12,3 +12,6 @@ book/pages300/
 book/*/pages300/
 book/printshop/*/
 book/cards/*/
+
+# rendered pitch videos (tool/make_pitch_video.py)
+video/
