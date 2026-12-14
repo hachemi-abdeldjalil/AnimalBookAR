@@ -15,3 +15,4 @@ book/cards/*/
 
 # rendered pitch videos (tool/make_pitch_video.py)
 video/
+book/flyer/
