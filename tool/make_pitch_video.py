@@ -53,7 +53,7 @@ SCENES = [
     ("أطفالنا يقضون وقتًا طويلًا أمام الشاشات، لكنّ المحتوى التعليمي بلغتنا وثقافتنا ما زال قليلًا.",
      "الشاشة تأخذ وقت أطفالنا", "page", None, ("#4B5563", "#1F2937"), [], "smoothright"),
     ("مع يلا كتاب، يوجّه الطفل الهاتف نحو صفحة من الكتاب، فيظهر الحصان حيًّا بالأبعاد الثلاثة.",
-     "الصفحة تصبح حيّة", "phone", "ar-horse.png", ("#FF8C5A", "#E2471A"),
+     "الصفحة تصبح حيّة", "clip", "tool/test-output/ar-horse-demo.mp4", ("#FF8C5A", "#E2471A"),
      stickers("animals", ["horse", "fox", "cow"]), "zoomin"),
     ("يلمس الطفل كل جزء ليتعلّم اسمه، بالعربية والفرنسية والإنجليزية.",
      "ثلاث لغات في كل صفحة", "phone", "ar-firetruck.png", ("#3A86FF", "#1F5FCC"),
@@ -65,16 +65,12 @@ SCENES = [
     ("مستويات ومهمّات ونجوم وألعاب تجعل التعلّم مغامرة. بلا إعلانات، وصورة الكاميرا لا تغادر الهاتف أبدًا.",
      "التعلّم مغامرة", "clip", "app-zoo-map.png", ("#22B07D", "#0F8A5F"),
      stickers("animals", ["flamingo", "elephant", "giraffe"]), "smoothright"),
-    ("وهويّتنا حاضرة: الفنك، مقام الشهيد، القصبة، وتيمقاد.", "كنوز الجزائر", "phone", "ar-fennec.png",
-     ("#E9A23B", "#C47A12"), stickers("algeria", ["dz_memorial", "dz_casbah", "dz_timgad", "dz_flag"]), "circleopen"),
-    ("التطبيق مجاني، والدخل يأتي من الكتب المطبوعة وعلب البطاقات، وهي جاهزة للمطبعة الآن.",
+    ("وهويّتنا حاضرة: الفنك، مقام الشهيد، والقصبة.", "كنوز الجزائر", "phone", "ar-fennec.png",
+     ("#E9A23B", "#C47A12"), stickers("algeria", ["dz_memorial", "dz_casbah", "dz_flag"]), "circleopen"),
+    ("التطبيق مجاني، والدخل يأتي من الكتب المطبوعة وعلب البطاقات.",
      "نموذج العمل", "products", None, ("#FF6B9A", "#D9437A"), [], "slideright"),
-    ("اليوم: التطبيق جاهز وفي مرحلة الاختبار على متجر غوغل بلاي، والكتب والبطاقات جاهزة للطباعة.",
+    ("اليوم: التطبيق جاهز وفي مرحلة الاختبار على متجر غوغل بلاي.",
      "أين وصلنا", "status", None, ("#00A6A6", "#007A7A"), [], "smoothright"),
-    ("نبحث عن شركاء: مستثمرين، ودور نشر، ومدارس، ومساهمين، لنوصل يلا كتاب إلى كل طفل.",
-     "انضمّوا إلينا", "ask", None, ("#FF8C5A", "#E2471A"), [], "fadeblack"),
-    ("يلا كتاب. لنصنع معًا كتبًا تنبض بالحياة.", "يلا كتاب", "end", None, ("#2B2D42", "#14151F"),
-     stickers("animals", ["horse", "lion"]) + stickers("algeria", ["dz_fennec"]), None),
 ]
 
 CSS = f"""
@@ -171,7 +167,8 @@ def scene_html(i, narration, title, kind, screen, colours, sts, tmp):
                 f'<div class="center k-{kind}"><img class="logo" src="{ICON.as_uri()}"><h1>{words(title, 0.45)}</h1>'
                 f'<div class="en">Yalla Book</div><div class="cap">كتبٌ تنبض بالحياة</div>{extra}</div>')
     elif kind in ("phone", "clip"):
-        media = (f'<video src="{CLIP.as_uri()}" muted playsinline></video>' if kind == "clip" and CLIP.exists()
+        video = ROOT / screen if screen.endswith(".mp4") else CLIP  # a real recording plays in the phone
+        media = (f'<video src="{video.as_uri()}" muted playsinline></video>' if kind == "clip" and video.exists()
                  else f'<img src="{(SRC / screen).as_uri()}">')
         taps = ""
         if kind == "phone" and screen.startswith("ar-"):
@@ -187,8 +184,8 @@ def scene_html(i, narration, title, kind, screen, colours, sts, tmp):
                        for p, (x, y, r, d) in zip(covers(tmp), spots))
         body = f'<div class="covers">{imgs}</div>{text}'
     else:
-        rows = (["التطبيق جاهز: ٧ كتب و٩٢ مجسّمًا", "في الاختبار على Google Play", "كتب مطبوعة جاهزة للمطبعة",
-                 "علب بطاقات جاهزة للطباعة", "موقع وكتب PDF مجانية"] if kind == "status" else
+        rows = (["التطبيق جاهز: ٧ كتب و٩٢ مجسّمًا", "في الاختبار على Google Play",
+                 "٣ لغات: العربية، الفرنسية، الإنجليزية", "موقع وكتب PDF مجانية"] if kind == "status" else
                 ["مستثمرون", "دور نشر ومطابع", "مدارس وروضات", "مساهمون ومطوّرون"])
         marks = ["✓"] * 5 if kind == "status" else ["١", "٢", "٣", "٤"]
         body = ('<div class="list">' + "".join(
@@ -328,18 +325,21 @@ def main():
     # video: the scenes chained with transitions; audio: each scene's voice placed where its scene starts
     n = len(clips)
     inputs = [x for c in clips for x in ("-i", str(c))] + [x for a in audios for x in ("-i", str(a))]
-    graph, last, offset = [], "0:v", 0.0
+    graph, last, offset = [], "0:v", 0.0  # one scene alone still goes through the fade below
     for k in range(1, n):
         offset += durs[k - 1] - T
         graph.append(f"[{last}][{k}:v]xfade=transition={SCENES[picks[k - 1]][6] or 'fade'}:duration={T}:offset={offset:.3f}[v{k}]")
         last = f"v{k}"
+    total = sum(durs) - (n - 1) * T
+    graph.append(f"[{last}]fade=t=out:st={total - 0.8:.3f}:d=0.8[vend]")  # end on black
+    last = "vend"
     starts = [sum(durs[:k]) - k * T for k in range(n)]
     for k in range(n):
         graph.append(f"[{n + k}:a]aresample=48000,adelay={int(starts[k] * 1000)}:all=1[a{k}]")
     graph.append("".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0[aout]")
     out = OUT / ("yalla-book-pitch-ar.mp4" if not ONLY else f"scene-{ONLY}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(graph),
-                    "-map", f"[{last}]" if n > 1 else "0:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium",
+                    "-map", f"[{last}]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium",
                     "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)],
                    check=True)
     print(f"wrote {out.relative_to(ROOT)} ({duration(out):.0f}s)")
