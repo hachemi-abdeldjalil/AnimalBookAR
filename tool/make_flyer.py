@@ -14,6 +14,7 @@ APP = ROOT / "app"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT = ROOT / "book" / "flyer"
 FONTS = APP / "assets" / "fonts"
+KIDS_FONT = ROOT / "tool" / "fonts" / "BalooBhaijaan2[wght].ttf"  # rounded, playful; SIL Open Font License
 ICON = (APP / "assets/brand/app_icon.png").as_uri()
 SITE = "hachemi-abdeldjalil.github.io/AnimalBookAR"
 EMAIL = "hachemi.abdeldjalil.pro@gmail.com"
@@ -51,10 +52,8 @@ FEATURES = [  # (title, text, sticker)
 ]
 
 CSS = f"""
-@font-face {{ font-family: T; src: url('{(FONTS / 'Tajawal-ExtraBold.ttf').as_uri()}'); font-weight: 800; }}
-@font-face {{ font-family: T; src: url('{(FONTS / 'Tajawal-Bold.ttf').as_uri()}'); font-weight: 700; }}
-@font-face {{ font-family: T; src: url('{(FONTS / 'Tajawal-Medium.ttf').as_uri()}'); font-weight: 500; }}
-@font-face {{ font-family: P; src: url('{(FONTS / 'Poppins-ExtraBold.ttf').as_uri()}'); font-weight: 800; }}
+@font-face {{ font-family: T; src: url('{KIDS_FONT.as_uri()}'); font-weight: 400 800; }}
+@font-face {{ font-family: P; src: url('{KIDS_FONT.as_uri()}'); font-weight: 400 800; }}
 @page {{ size: A4; margin: 0; }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 body {{ font-family: T; color: #2b2118; direction: rtl; }}
