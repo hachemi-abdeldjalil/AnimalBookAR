@@ -2,7 +2,7 @@
 """Yalla Book animated pitch video in Arabic (investors, partners, contributors).
 
 Each scene is an animated HTML page (real app screens in a phone, the app's 3D stickers, Arabic
-titles in Tajawal) rendered frame by frame by tool/render_frames.mjs, read aloud by Google
+titles in the kid-friendly Baloo Bhaijaan 2) rendered frame by frame by tool/render_frames.mjs, read aloud by Google
 Gemini text-to-speech (key in the macOS Keychain as "gemini-api-key"; without it, the macOS
 voice), and joined with ffmpeg transitions. Output: video/yalla-book-pitch-ar.mp4
 
@@ -27,6 +27,7 @@ OUT = ROOT / "video"
 SRC = ROOT / "store" / "src"
 APP = ROOT / "app"
 FONTS = APP / "assets" / "fonts"
+KIDS_FONT = ROOT / "tool" / "fonts" / "BalooBhaijaan2[wght].ttf"  # rounded, playful; SIL Open Font License
 ICON = APP / "assets" / "brand" / "app_icon.png"
 CLIP = ROOT / "tool" / "test-output" / "pitch-map.mp4"
 ARG = {a.split("=", 1)[0][2:]: a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--") and "=" in a}
@@ -74,9 +75,8 @@ SCENES = [
 ]
 
 CSS = f"""
-@font-face {{ font-family: T; src: url('{(FONTS / 'Tajawal-ExtraBold.ttf').as_uri()}'); font-weight: 800; }}
-@font-face {{ font-family: T; src: url('{(FONTS / 'Tajawal-Medium.ttf').as_uri()}'); font-weight: 500; }}
-@font-face {{ font-family: P; src: url('{(FONTS / 'Poppins-ExtraBold.ttf').as_uri()}'); font-weight: 800; }}
+@font-face {{ font-family: T; src: url('{KIDS_FONT.as_uri()}'); font-weight: 400 800; }}
+@font-face {{ font-family: P; src: url('{KIDS_FONT.as_uri()}'); font-weight: 400 800; }}
 * {{ margin: 0; box-sizing: border-box; }}
 body {{ width: {W}px; height: {H}px; overflow: hidden; position: relative; font-family: T; color: #fff; direction: rtl;
   background: linear-gradient(150deg, var(--a), var(--b)); }}
