@@ -20,8 +20,7 @@ MODELS = {
                   "[Poly Pizza](https://poly.pizza/m/idqRg0ucZ7)"),
     "Flamingo.glb": ("Google Data Arts Team (3 Dreams of Black)", "CC BY 3.0",
                   "[Poly Pizza](https://poly.pizza/bundle/3-Dreams-of-Black:-Creatures-mA1bR7VaJr)"),
-    "Parrot.glb": ("mirada, from the ro.me project", "none stated (prototype only)",
-                   "[three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf)"),
+    "Parrot.glb": ("Poly by Google", "CC BY 3.0", "[Poly Pizza](https://poly.pizza/m/35EeLqGHH1y)"),
     "Stork.glb": ("Google Data Arts Team (3 Dreams of Black)", "CC BY 3.0",
                   "[Poly Pizza](https://poly.pizza/m/iO3aMS7KK8)"),
 }
@@ -85,9 +84,6 @@ def main():
         who, lic, src = MODELS.get(model, QUATERNIUS)
         out.append(f"| {a['en']} | {who} | {lic} | {src} |")
     out += ["",
-            "The parrot from the three.js examples has no licence of its own. Fine for a",
-            "prototype, but **replace it before publishing**.",
-            "",
             "## Fonts", "",
             "- Poppins, by Indian Type Foundry and Jonny Pinhorn, SIL Open Font License 1.1 (`app/assets/fonts/OFL-Poppins.txt`)",
             "- Tajawal, by Boutros Fonts, SIL Open Font License 1.1 (`app/assets/fonts/OFL-Tajawal.txt`)",
