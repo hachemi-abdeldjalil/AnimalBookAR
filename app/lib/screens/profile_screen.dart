@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../books.dart';
 import '../cloud.dart';
-import '../l10n.dart';
 import '../progress.dart';
 import '../ui.dart';
 import 'home_screen.dart';
@@ -78,9 +77,15 @@ class ProfileScreen extends StatelessWidget {
                 // ---- medals: one per book ----
                 SectionLabel(s.myBadges),
                 FadeSlideIn(
-                  child: Wrap(spacing: 10, runSpacing: 10, children: [
-                    for (final b in p.books) _Medal(book: b, progress: p),
-                  ]),
+                  child: AppCard(
+                    padding: const EdgeInsets.fromLTRB(8, 16, 8, 10),
+                    child: LayoutBuilder(
+                      builder: (context, box) => Wrap(alignment: WrapAlignment.center, runSpacing: 12, children: [
+                        for (final b in p.books)
+                          SizedBox(width: box.maxWidth / 4 - 0.1, child: Center(child: _Medal(book: b, progress: p))),
+                      ]),
+                    ),
+                  ),
                 ),
                 // ---- what's next ----
                 SectionLabel(s.whatNext),
@@ -94,14 +99,13 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 // ---- what I did ----
                 SectionLabel(s.whatIDid),
-                GridView.count(
+                GridView(
                   padding: EdgeInsets.zero, // no extra status-bar padding (the screen is edge to edge)
-                  crossAxisCount: 3,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10, mainAxisExtent: 128),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.86,
+
                   children: [
                     StatTile(
                         icon: Icons.explore_rounded, count: p.metAll, label: s.statDiscovered, color: AppColors.sky),
@@ -163,7 +167,7 @@ class _Medal extends StatelessWidget {
     return Tooltip(
       message: book.title(p.lang),
       child: SizedBox(
-        width: 70,
+        width: 78,
         child: Column(children: [
           Container(
             width: 58,
@@ -184,7 +188,7 @@ class _Medal extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.muted)),
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.muted)),
         ]),
       ),
     );
@@ -323,12 +327,7 @@ class _Settings extends StatelessWidget {
       const SizedBox(height: 8),
       SizedBox(
         width: double.infinity,
-        child: SegmentedButton<Lang>(
-          showSelectedIcon: false,
-          segments: [for (final l in Lang.values) ButtonSegment(value: l, label: Text(l.label))],
-          selected: {p.lang},
-          onSelectionChanged: (v) => p.setLang(v.first),
-        ),
+        child: LangPicker(value: p.lang, onChanged: p.setLang),
       ),
     ]);
   }

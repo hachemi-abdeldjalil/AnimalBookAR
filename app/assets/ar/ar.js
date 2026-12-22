@@ -13,6 +13,7 @@
 // anchors move, the camera does not.
 import * as THREE from './vendor/three/three.module.js';
 import { GLTFLoader } from './vendor/three/addons/loaders/GLTFLoader.js';
+import { addLight, polish } from './look.js';
 import { MindARThree } from './vendor/mindar/mindar-image-three.prod.js';
 
 const params = new URLSearchParams(location.search);
@@ -438,10 +439,7 @@ async function main() {
   const { renderer, scene, camera } = mindar;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8d7b68, 2.4));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
-  sun.position.set(0.4, 1, 1.5);
-  scene.add(sun);
+  addLight(renderer, scene);
 
   // Holds the animal while "Hold" is on. Its matrix is the page pose at the
   // moment Hold was pressed, turned by how much the phone has turned since.
@@ -496,6 +494,7 @@ async function main() {
 
     loader.loadAsync(a.model).then((gltf) => {
       const model = gltf.scene;
+      polish(model, KIND);
       if (gltf.animations.length) {
         entry.mixer = new THREE.AnimationMixer(model);
         entry.actions = gltf.animations.map((clip) => entry.mixer.clipAction(clip));

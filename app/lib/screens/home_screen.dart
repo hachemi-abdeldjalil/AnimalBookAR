@@ -99,24 +99,30 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
               sliver: SliverList.list(children: [
-                if (p.book.levels > 1)
-                  _LevelSwitcher(
-                    progress: p,
-                    selected: level,
-                    onSelect: (l) {
-                      if (p.unlocked(l)) {
-                        setState(() => _shownLevel = l);
-                      } else {
-                        ScaffoldMessenger.of(context)
-                          ..hideCurrentSnackBar()
-                          ..showSnackBar(SnackBar(content: Text(s.finishFirst(l - 1))));
-                      }
-                    },
-                  ),
-                if (p.book.levels > 1) const SizedBox(height: 10),
-                _LevelBar(progress: p, level: level),
-                const SizedBox(height: 8),
-                _LevelGoal(progress: p, level: level),
+                AppCard(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(children: [
+                    if (p.book.levels > 1) ...[
+                      _LevelSwitcher(
+                        progress: p,
+                        selected: level,
+                        onSelect: (l) {
+                          if (p.unlocked(l)) {
+                            setState(() => _shownLevel = l);
+                          } else {
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(SnackBar(content: Text(s.finishFirst(l - 1))));
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    _LevelGoal(progress: p, level: level),
+                    const SizedBox(height: 12),
+                    _LevelBar(progress: p, level: level),
+                  ]),
+                ),
                 const SizedBox(height: 14),
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 220),
@@ -454,14 +460,8 @@ class _LevelGoal extends StatelessWidget {
       2 => Icons.center_focus_strong_rounded,
       _ => Icons.quiz_rounded
     };
-    return Container(
+    return KeyedSubtree(
       key: const Key('level-goal'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: b.color.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: b.color.withOpacity(0.25)),
-      ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         CircleAvatar(radius: 16, backgroundColor: b.color, child: Icon(icon, size: 18, color: Colors.white)),
         const SizedBox(width: 10),

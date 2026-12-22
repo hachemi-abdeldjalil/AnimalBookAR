@@ -37,8 +37,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final pics = <String>[
       for (var round = 0; round < 3; round++)
         for (final b in books)
-          if (b.items.length > round) b.items[round * 3 % b.items.length].thumbAsset,
-    ].take(8).toList();
+          if (b.items.length > round) b.items[round * 3 % b.items.length].stickerAsset,
+    ].take(7).toList();
     final ready = _name.text.trim().isNotEmpty;
     return Directionality(
       textDirection: _lang.rtl ? TextDirection.rtl : TextDirection.ltr,
@@ -73,38 +73,34 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ]),
               const SizedBox(height: 24),
-              // the books' pictures, a little tilted
+              // the books' 3D models, in a ring of light: the first one large in the middle
               SizedBox(
-                height: 150,
+                height: 210,
                 child: Stack(alignment: Alignment.center, children: [
-                  for (var i = 0; i < pics.length; i++)
-                    Transform.translate(
-                      offset: Offset((i % 4 - 1.5) * 74, i < 4 ? -36 : 36),
-                      child: FadeSlideIn(
-                        delay: Duration(milliseconds: 60 * i),
-                        child: Floating(
-                          phase: i / 8,
-                          amount: 7,
-                          child: Transform.rotate(
-                            angle: (i.isEven ? -1 : 1) * 0.06,
-                            child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                                boxShadow: const [
-                                  BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 4))
-                                ],
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(13),
-                                child: Image.asset(pics[i], width: 64, height: 64, fit: BoxFit.cover),
-                              ),
-                            ),
-                          ),
+                  for (final d in [210.0, 150.0])
+                    Container(
+                      width: d,
+                      height: d,
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withOpacity(0.18)),
+                    ),
+                  for (final (i, (x, y, size)) in const [
+                    (0.0, 0.0, 128.0),
+                    (-122.0, -58.0, 78.0),
+                    (120.0, -62.0, 66.0),
+                    (-134.0, 48.0, 66.0),
+                    (130.0, 38.0, 78.0),
+                    (-66.0, 84.0, 54.0),
+                    (66.0, 86.0, 54.0),
+                  ].indexed)
+                    if (i < pics.length)
+                      Transform.translate(
+                        offset: Offset(x, y),
+                        child: FadeSlideIn(
+                          delay: Duration(milliseconds: 70 * i),
+                          child:
+                              Floating(phase: i / 7, amount: 7, child: Image.asset(pics[i], width: size, height: size)),
                         ),
                       ),
-                    ),
                 ]),
               ),
               const SizedBox(height: 20),
@@ -128,35 +124,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   _Label(icon: Icons.translate_rounded, text: s.chooseLanguage),
                   const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(color: AppColors.sand, borderRadius: BorderRadius.circular(14)),
-                    child: Row(children: [
-                      for (final l in Lang.values)
-                        Expanded(
-                          child: GestureDetector(
-                            key: Key('lang-${l.name}'),
-                            onTap: () => setState(() => _lang = l),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 180),
-                              padding: const EdgeInsets.symmetric(vertical: 11),
-                              decoration: BoxDecoration(
-                                color: _lang == l ? Colors.white : Colors.transparent,
-                                borderRadius: BorderRadius.circular(11),
-                                boxShadow: _lang == l
-                                    ? const [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))]
-                                    : null,
-                              ),
-                              child: Text(l.label,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      color: _lang == l ? AppColors.ink : AppColors.muted)),
-                            ),
-                          ),
-                        ),
-                    ]),
-                  ),
+                  LangPicker(value: _lang, onChanged: (l) => setState(() => _lang = l)),
                   const SizedBox(height: 20),
                   _Label(icon: Icons.child_care_rounded, text: s.yourName),
                   const SizedBox(height: 10),
@@ -184,13 +152,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(s.nameNote, style: const TextStyle(fontSize: 12, color: AppColors.faint)),
+                  Text(s.nameNote, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                   const SizedBox(height: 20),
                   FilledButton(
                     key: const Key('start'),
                     onPressed: ready ? _start : null,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.brand,
+                      backgroundColor: AppColors.brandDark,
                       disabledBackgroundColor: AppColors.sand,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

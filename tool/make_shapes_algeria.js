@@ -75,31 +75,47 @@ export const ALGERIA = {
 
   memorial() {
     const g = new THREE.Group();
-    g.add(ground(0.95, 0xd9c7a7));
-    const stone = std(0xeee5d6, { roughness: 0.85 });
-    const base = part('base', mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.22, 3), std(0xbfae93), 0, G + 0.11, 0));
+    g.add(ground(1.0, 0xd9c7a7));
+    const stone = std(0xe4ddd0, { roughness: 0.85, side: THREE.DoubleSide });
+    const base = part('base', mesh(new THREE.CylinderGeometry(0.74, 0.8, 0.1, 48), std(0xbfae93), 0, G + 0.05, 0),
+      mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.1, 48), std(0xcbbca3), 0, G + 0.15, 0));
     g.add(base);
-    // three leaning palm leaves meeting high up
+    // three palm leaves: wide curved shells at the foot, sweeping in to meet and rise together
     const leaves = new THREE.Group(); leaves.name = 'leaf';
     for (let i = 0; i < 3; i++) {
-      const a = (i * Math.PI * 2) / 3 + Math.PI / 6;
-      const s = new THREE.Shape();
-      s.moveTo(-0.16, 0); s.quadraticCurveTo(-0.2, 1.4, -0.02, 2.5); s.lineTo(0.06, 2.5); s.quadraticCurveTo(0.12, 1.4, 0.16, 0); s.closePath();
-      const leaf = extrude(s, 0.07, stone, 0.01);
-      const holder = new THREE.Group();
-      holder.add(leaf);
-      leaf.rotation.x = -0.16; // lean in
-      leaf.position.z = 0.48;
-      holder.rotation.y = a;
-      holder.position.y = G + 0.2;
-      leaves.add(holder);
+      const rows = 28, cols = 12, pos = [], idx = [];
+      for (let r = 0; r <= rows; r++) {
+        const t = r / rows, y = t * 2.65;
+        const out = 0.09 + 0.5 * Math.pow(1 - Math.min(t / 0.72, 1), 1.9); // distance from the axis
+        const half = t < 0.7 ? 0.1 + 0.24 * Math.pow(1 - t / 0.7, 1.2) : 0.1 * (1 - ((t - 0.7) / 0.3) * 0.55);
+        for (let c = 0; c <= cols; c++) {
+          const u = (c / cols) * 2 - 1;
+          pos.push(u * half, y, out - u * u * half * 0.55); // hollow towards the middle, like a leaf
+        }
+      }
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const a = r * (cols + 1) + c, b = a + cols + 1;
+        idx.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      const leaf = new THREE.Mesh(geo, stone);
+      leaf.position.y = G + 0.2;
+      leaf.rotation.y = (i * Math.PI * 2) / 3;
+      leaves.add(leaf);
+      // a soldier's statue stands at the foot of each leaf
+      const a = (i * Math.PI * 2) / 3, d = 0.68, bronze = std(0x5a4632, { metalness: 0.4, roughness: 0.5 });
+      base.add(mesh(new THREE.CapsuleGeometry(0.035, 0.12, 4, 12), bronze, Math.sin(a) * d, G + 0.2, Math.cos(a) * d),
+        mesh(new THREE.SphereGeometry(0.032, 12, 8), bronze, Math.sin(a) * d, G + 0.33, Math.cos(a) * d));
     }
     g.add(leaves);
-    const ring = mesh(new THREE.TorusGeometry(0.16, 0.035, 10, 30), stone, 0, G + 2.4, 0);
-    ring.rotation.x = Math.PI / 2;
-    g.add(ring);
-    const flame = part('flame', mesh(new THREE.ConeGeometry(0.09, 0.3, 16), std(0xff8a00, { emissive: 0xff5a00, emissiveIntensity: 0.6 }), 0, G + 0.38, 0),
-      mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.12, 16), std(0x6d5d4b), 0, G + 0.27, 0));
+    // the round gallery held between the leaves
+    g.add(mesh(new THREE.CylinderGeometry(0.17, 0.13, 0.16, 32), std(0xcfc6b6), 0, G + 1.98, 0),
+      mesh(new THREE.CylinderGeometry(0.172, 0.172, 0.05, 32), std(0x4c6b7d, { roughness: 0.2 }), 0, G + 2.0, 0));
+    const flame = part('flame', mesh(new THREE.ConeGeometry(0.09, 0.3, 16), std(0xff8a00, { emissive: 0xff5a00, emissiveIntensity: 0.6 }), 0, G + 0.47, 0),
+      mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.12, 24), std(0x6d5d4b), 0, G + 0.27, 0));
     g.add(flame);
     return g;
   },
@@ -207,13 +223,22 @@ export const ALGERIA = {
       sand.add(d);
     }
     const rocks = new THREE.Group(); rocks.name = 'rock';
-    const red = std(0xa4522f, { roughness: 1, flatShading: true });
-    for (const [x, z, h, w] of [[-0.45, -0.3, 1.5, 0.45], [0.15, -0.45, 1.1, 0.4], [0.55, -0.1, 0.8, 0.35], [-0.85, 0.1, 0.7, 0.3]]) {
-      const r = mesh(new THREE.DodecahedronGeometry(1, 0), red, x, G + h / 2, z);
-      r.scale.set(w, h / 2, w * 0.9);
-      r.rotation.y = x * 3;
-      rocks.add(r);
-    }
+    // wind-carved sandstone: stacked rounded layers in bands of colour, some leaning
+    const bands = [0xa4522f, 0xb8653a, 0x964827, 0xc0713f].map((c) => std(c, { roughness: 1 }));
+    const tower = (x, z, h, w, lean) => {
+      const n = Math.max(4, Math.round(h * 7));
+      for (let k = 0; k < n; k++) {
+        const t = k / (n - 1), r = w * (0.88 + 0.12 * Math.sin(k * 2.1 + x * 5)) * (1 - 0.4 * t * t), step = h / n;
+        const layer = mesh(new THREE.SphereGeometry(r, 20, 12), bands[(k + Math.round(x * 9 + 20)) % 4], x + lean * t + (rand() - 0.5) * 0.05, G + (k + 0.5) * step, z + (rand() - 0.5) * 0.05);
+        layer.scale.set(1, (step * 1.25) / r, 0.85);
+        layer.rotation.y = k;
+        rocks.add(layer);
+      }
+    };
+    tower(-0.52, -0.3, 1.55, 0.36, 0.1);
+    tower(0.2, -0.45, 1.25, 0.32, -0.06);
+    tower(0.62, -0.15, 0.85, 0.28, 0.06);
+    tower(-0.88, 0.12, 0.6, 0.24, -0.03);
     // an old painting of a giraffe and a man on a flat stone
     const tex = canvasTexture(256, 160, (c) => {
       c.fillStyle = '#c47a4a'; c.fillRect(0, 0, 256, 160);
@@ -246,16 +271,28 @@ export const ALGERIA = {
     }
     const top = new THREE.Vector3(Math.sin(11 * 0.18) * 0.12, G + 2.35, 0);
     const fronds = new THREE.Group(); fronds.name = 'fronds';
-    const green = std(0x4f8f3a, { side: THREE.DoubleSide });
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2;
-      const s = new THREE.Shape(); s.moveTo(0, -0.06); s.quadraticCurveTo(0.55, -0.1, 1.0, -0.02); s.quadraticCurveTo(0.55, 0.12, 0, 0.06); s.closePath();
-      const leaf = new THREE.Mesh(new THREE.ShapeGeometry(s, 12), green);
+    // each frond arches up and over, with leaflets on both sides of its rib
+    const greens = [0x4f8f3a, 0x5fa345, 0x3f7a30].map((c) => std(c, { side: THREE.DoubleSide }));
+    for (let i = 0; i < 16; i++) {
+      const low = i % 2, len = low ? 0.95 : 1.05, rise = low ? 0.16 : 0.5, fall = low ? 0.95 : 0.8;
+      const at = (t) => new THREE.Vector3(len * t, rise * t * 2 - (rise + fall) * t * t, 0);
+      const pos = [], idx = [], n = 16;
+      for (let k = 1; k <= n; k++) {
+        const t = k / n, p = at(t), q = at(Math.min(1, t + 0.03)), l = 0.3 * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.12));
+        for (const side of [-1, 1]) {
+          const b = pos.length / 3;
+          pos.push(p.x - 0.03, p.y, 0, q.x + 0.02, q.y, 0, p.x + l * 0.55, p.y - l * 0.35, side * l);
+          idx.push(...(side > 0 ? [b, b + 2, b + 1] : [b, b + 1, b + 2]));
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
       const holder = new THREE.Group();
-      holder.add(leaf);
-      leaf.rotation.x = Math.PI / 2;
-      leaf.rotation.y = 0.45 + (i % 2) * 0.25; // droop
-      holder.rotation.y = a;
+      holder.add(new THREE.Mesh(geo, greens[i % 3]),
+        new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(at)), 12, 0.014, 5), greens[1]));
+      holder.rotation.y = (i / 16) * Math.PI * 2;
       holder.position.copy(top);
       fronds.add(holder);
     }

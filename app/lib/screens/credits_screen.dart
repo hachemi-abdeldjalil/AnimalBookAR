@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../l10n.dart';
 import '../ui.dart';
@@ -20,7 +21,8 @@ class CreditsScreen extends StatelessWidget {
       } else if (line.startsWith('|') && !line.startsWith('|---') && !line.startsWith('| Item ')) {
         final cells = line.split('|').map((c) => c.trim()).toList();
         if (cells.length < 3) continue;
-        out.add((null, cells.sublist(1, cells.length - 1).map((c) => c.replaceAllMapped(_link, (m) => m[2]!)).toList()));
+        out.add(
+            (null, cells.sublist(1, cells.length - 1).map((c) => c.replaceAllMapped(_link, (m) => m[2]!)).toList()));
       }
     }
     return out;
@@ -48,15 +50,29 @@ class CreditsScreen extends StatelessWidget {
               itemBuilder: (context, i) {
                 final (head, cells) = rows[i];
                 if (head != null) return SectionLabel(head);
-                final rest = cells.skip(1).where((c) => c.isNotEmpty).join(' · ');
+                final url = cells.skip(1).where((c) => c.startsWith('http')).firstOrNull;
+                final rest = [
+                  for (final c in cells.skip(1))
+                    if (c.isNotEmpty) c.startsWith('http') ? Uri.parse(c).host.replaceFirst('www.', '') : c
+                ].join(' \u00b7 ');
                 return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 5),
-                  child: SelectableText.rich(TextSpan(children: [
-                    TextSpan(
-                        text: '${cells.first}\n',
-                        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink, fontSize: 14)),
-                    TextSpan(text: rest, style: const TextStyle(color: AppColors.muted, fontSize: 12, height: 1.35)),
-                  ])),
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: AppCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                    onTap: url == null ? null : () => InAppBrowser.openWithSystemBrowser(url: WebUri(url)),
+                    child: Row(children: [
+                      Expanded(
+                        child: Text.rich(TextSpan(children: [
+                          TextSpan(
+                              text: '${cells.first}\n',
+                              style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.ink, fontSize: 14)),
+                          TextSpan(
+                              text: rest, style: const TextStyle(color: AppColors.muted, fontSize: 12, height: 1.35)),
+                        ])),
+                      ),
+                      if (url != null) const Icon(Icons.open_in_new_rounded, size: 18, color: AppColors.muted),
+                    ]),
+                  ),
                 );
               },
             );
