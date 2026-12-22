@@ -182,9 +182,9 @@ Not collected: location, photos or videos (the camera is processed on the phone 
 | Field | Value |
 |---|---|
 | Upload file | `app/build/app/outputs/bundle/release/app-release.aab` (signed with the upload key) |
-| Version | 1.0.0 (1) |
-| Release notes (en) | First release: 7 books that come alive in 3D, in English, French and Arabic. |
-| Release notes (fr) | Première version : 7 livres qui prennent vie en 3D, en français, anglais et arabe. |
-| Release notes (ar) | الإصدار الأول: 7 كتب تظهر حيّة بالأبعاد الثلاثة، بالعربية والفرنسية والإنجليزية. |
+| Version | 1.0.0 (3) |
+| Release notes (en) | New look for every screen, better light on all 3D models, and a new parrot. |
+| Release notes (fr) | Tous les écrans ont un nouveau style, les modèles 3D sont mieux éclairés et le perroquet est nouveau. |
+| Release notes (ar) | مظهر جديد لكل الشاشات، وإضاءة أفضل لكل المجسّمات ثلاثية الأبعاد، وببغاء جديد. |
 
 After the first upload, copy the **App signing key certificate** SHA-1 and SHA-256 from Play Console (Setup → App signing) into Firebase for `com.synapexa.yallabook`, or Google sign-in will fail for people who install from the Play Store.
