@@ -247,48 +247,62 @@ class _BookCover extends StatelessWidget {
     final met = progress.metIn(book);
     final total = book.items.length;
     final done = total > 0 && met == total;
-    return AppCard(
+    final stickers = [for (final a in book.items.take(3)) (a.stickerAsset, a.thumbAsset)];
+    Widget sticker((String, String) p) =>
+        Image.asset(p.$1, fit: BoxFit.contain, errorBuilder: (_, __, ___) => Image.asset(p.$2, fit: BoxFit.contain));
+    return Container(
       key: Key('book-${book.id}'),
-      padding: EdgeInsets.zero,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        // four pictures from the book, on its colour
-        Expanded(
-          child: Container(
-            margin: const EdgeInsets.all(8),
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(color: book.color, borderRadius: BorderRadius.circular(15)),
-            child: GridView.count(
-              padding: EdgeInsets.zero, // no extra status-bar padding (the screen is edge to edge)
-              crossAxisCount: 2,
-              mainAxisSpacing: 5,
-              crossAxisSpacing: 5,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                for (final a in book.items.take(4))
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(a.thumbAsset, fit: BoxFit.cover),
-                  ),
-              ],
-            ),
-          ),
-        ),
+      decoration: BoxDecoration(
+        gradient: headerGradient(book.color),
+        // a book: square at the spine, round at the open side
+        borderRadius: const BorderRadiusDirectional.horizontal(start: Radius.circular(8), end: Radius.circular(22)),
+        boxShadow: [BoxShadow(color: book.color.withOpacity(0.35), blurRadius: 14, offset: const Offset(0, 6))],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(children: [
+        // the fold beside the spine
+        PositionedDirectional(
+            start: 9, top: 0, bottom: 0, width: 3, child: ColoredBox(color: Colors.black.withOpacity(0.16))),
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 12, 12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
                 child: Text(book.title(progress.lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: AppColors.ink)),
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Colors.white)),
               ),
-              if (done) const Icon(Icons.check_circle_rounded, color: AppColors.green, size: 18),
+              if (done) const Icon(Icons.verified_rounded, color: Colors.white, size: 20),
             ]),
             const SizedBox(height: 8),
-            ProgressBar(value: total == 0 ? 0 : met / total, color: book.color, height: 6),
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(16)),
+                child: Column(children: [
+                  Expanded(flex: 3, child: sticker(stickers.first)),
+                  if (stickers.length > 2)
+                    Expanded(
+                      flex: 2,
+                      child: Row(children: [
+                        Expanded(child: sticker(stickers[1])),
+                        Expanded(child: sticker(stickers[2])),
+                      ]),
+                    ),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 10),
+            ProgressBar(
+                value: total == 0 ? 0 : met / total,
+                color: Colors.white,
+                track: Colors.white.withOpacity(0.3),
+                height: 6),
             const SizedBox(height: 5),
-            Text(s.metOf(book.kind, met, total), style: const TextStyle(color: AppColors.muted, fontSize: 11.5)),
+            Text(s.metOf(book.kind, met, total),
+                style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
           ]),
         ),
       ]),
@@ -365,8 +379,12 @@ class _LibraryHeader extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s.booksTitle,
-                  style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800, height: 1.1)),
+              FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(s.booksTitle,
+                      maxLines: 1,
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800, height: 1.1))),
               const SizedBox(height: 4),
               Text('${progress.metAll} / $total · ${s.statDiscovered}',
                   style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 13)),

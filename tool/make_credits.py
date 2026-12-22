@@ -16,14 +16,13 @@ MODELS = {
     "Fox.glb": ("Model by PixelMannen (CC0); rigging and animation by tomkranis; glTF conversion by @AsoboStudio "
                 "and @scurest", "CC BY 4.0",
                 "[Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox)"),
-    "Horse.glb": ("mirada, from the ro.me project", "none stated (prototype only)",
-                  "[three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf)"),
-    "Flamingo.glb": ("mirada, from the ro.me project", "none stated (prototype only)",
-                     "[three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf)"),
-    "Parrot.glb": ("mirada, from the ro.me project", "none stated (prototype only)",
-                   "[three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf)"),
-    "Stork.glb": ("mirada, from the ro.me project", "none stated (prototype only)",
-                  "[three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf)"),
+    "Horse.glb": ("Google Data Arts Team (3 Dreams of Black)", "CC BY 3.0",
+                  "[Poly Pizza](https://poly.pizza/m/idqRg0ucZ7)"),
+    "Flamingo.glb": ("Google Data Arts Team (3 Dreams of Black)", "CC BY 3.0",
+                  "[Poly Pizza](https://poly.pizza/bundle/3-Dreams-of-Black:-Creatures-mA1bR7VaJr)"),
+    "Parrot.glb": ("Poly by Google", "CC BY 3.0", "[Poly Pizza](https://poly.pizza/m/35EeLqGHH1y)"),
+    "Stork.glb": ("Google Data Arts Team (3 Dreams of Black)", "CC BY 3.0",
+                  "[Poly Pizza](https://poly.pizza/m/iO3aMS7KK8)"),
 }
 POLY = "[Poly Pizza](https://poly.pizza/m/{})"
 MODELS.update({
@@ -85,9 +84,6 @@ def main():
         who, lic, src = MODELS.get(model, QUATERNIUS)
         out.append(f"| {a['en']} | {who} | {lic} | {src} |")
     out += ["",
-            "The horse, flamingo, parrot and stork from the three.js examples have no licence of their own. Fine for a",
-            "prototype, but **replace them before publishing** (Quaternius has CC0 horses and birds).",
-            "",
             "## Fonts", "",
             "- Poppins, by Indian Type Foundry and Jonny Pinhorn, SIL Open Font License 1.1 (`app/assets/fonts/OFL-Poppins.txt`)",
             "- Tajawal, by Boutros Fonts, SIL Open Font License 1.1 (`app/assets/fonts/OFL-Tajawal.txt`)",

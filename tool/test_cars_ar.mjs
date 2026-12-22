@@ -22,6 +22,8 @@ const ITEMS = JSON.parse(readFileSync(join(AR, 'books', 'cars', 'items.json'))).
 const failures = [];
 const check = (ok, what) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}`); if (!ok) failures.push(what); };
 
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(1));
+
 async function main() {
   mkdirSync(OUT, { recursive: true });
   const work = mkdtempSync(join(tmpdir(), 'cars-ar-test-'));
@@ -36,6 +38,7 @@ async function main() {
     '--remote-debugging-port=0', `--user-data-dir=${join(work, 'profile')}`,
     '--window-size=390,844', 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  process.on('exit', () => chrome.kill()); // also when a check throws: a leftover Chrome slows every later run
   const wsBrowser = await new Promise((ok) => {
     let buf = '';
     chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\S+)/); if (m) ok(m[1]); });

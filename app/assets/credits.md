@@ -91,11 +91,11 @@ publishing.
 
 | Item | Author | Licence | Source |
 |---|---|---|---|
-| Horse | mirada, from the ro.me project | none stated (prototype only) | [three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf) |
+| Horse | Google Data Arts Team (3 Dreams of Black) | CC BY 3.0 | [Poly Pizza](https://poly.pizza/m/idqRg0ucZ7) |
 | Fox | Model by PixelMannen (CC0); rigging and animation by tomkranis; glTF conversion by @AsoboStudio and @scurest | CC BY 4.0 | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox) |
-| Flamingo | mirada, from the ro.me project | none stated (prototype only) | [three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf) |
-| Parrot | mirada, from the ro.me project | none stated (prototype only) | [three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf) |
-| Stork | mirada, from the ro.me project | none stated (prototype only) | [three.js examples](https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf) |
+| Flamingo | Google Data Arts Team (3 Dreams of Black) | CC BY 3.0 | [Poly Pizza](https://poly.pizza/bundle/3-Dreams-of-Black:-Creatures-mA1bR7VaJr) |
+| Parrot | Poly by Google | CC BY 3.0 | [Poly Pizza](https://poly.pizza/m/35EeLqGHH1y) |
+| Stork | Google Data Arts Team (3 Dreams of Black) | CC BY 3.0 | [Poly Pizza](https://poly.pizza/m/iO3aMS7KK8) |
 | Cow | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | Sheep | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | Zebra | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
@@ -183,9 +183,6 @@ publishing.
 | 8 · Eight | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | 9 · Nine | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
 | 10 · Ten | Quaternius (Farm Animals pack), converted to GLB with tool/convert_models.py | CC0 1.0 | [OpenGameArt](https://opengameart.org/node/85047) |
-
-The horse, flamingo, parrot and stork from the three.js examples have no licence of their own. Fine for a
-prototype, but **replace them before publishing** (Quaternius has CC0 horses and birds).
 
 ## Fonts
 

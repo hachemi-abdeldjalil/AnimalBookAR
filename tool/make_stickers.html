@@ -12,6 +12,7 @@
 // background: the stickers that stand at the map stops.
 import * as THREE from 'three';
 import { GLTFLoader } from '/vendor/three/addons/loaders/GLTFLoader.js';
+import { addLight, polish } from '/look.js';
 
 const log = (m) => { document.getElementById('log').textContent += '\n' + m; };
 const save = (path, body) => fetch('/__save?path=' + encodeURIComponent(path), { method: 'POST', body });
@@ -30,6 +31,7 @@ for (const book of books) {
   for (const it of items) {
     const gltf = await loader.loadAsync('/' + it.model);
     const model = gltf.scene;
+    polish(model, book.kind);
     if (gltf.animations.length) { // a lively pose, a moment into the first animation
       const mixer = new THREE.AnimationMixer(model);
       mixer.clipAction(gltf.animations[0]).play();
@@ -45,10 +47,8 @@ for (const book of books) {
     const box = new THREE.Box3().setFromObject(holder, true);
     const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
     const scene = new THREE.Scene();
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8d7b68, 2.4));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.0);
-    sun.position.set(2, 4, 4);
-    scene.add(sun, holder);
+    addLight(renderer, scene);
+    scene.add(holder);
     const cam = new THREE.PerspectiveCamera(28, 1, 0.001, 1000);
     const r = Math.max(s.x, s.y, s.z) * 0.62;
     const dist = r / Math.tan(THREE.MathUtils.degToRad(14));

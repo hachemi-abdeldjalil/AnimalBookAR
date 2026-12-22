@@ -116,7 +116,7 @@ class _ChildHeader extends StatelessWidget {
     final total = p.books.fold(0, (n, b) => n + b.items.length);
     return AppCard(
       child: Row(children: [
-        Avatar(name: p.name, size: 60),
+        Avatar(name: p.name, size: 60, picture: p.avatarOf(p.child.id)),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -164,13 +164,11 @@ class _Overview extends StatelessWidget {
           color: const Color(0xFFD81B60)),
       StatTile(icon: Icons.volunteer_activism_rounded, count: c.food.length, label: s.statFood, color: AppColors.brand),
     ];
-    return GridView.count(
-      crossAxisCount: 3,
+    return GridView(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10, mainAxisExtent: 128),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 0.86,
       children: tiles,
     );
   }
@@ -248,12 +246,7 @@ class _Settings extends StatelessWidget {
       const SizedBox(height: 10),
       SizedBox(
         width: double.infinity,
-        child: SegmentedButton<Lang>(
-          showSelectedIcon: false,
-          segments: [for (final l in Lang.values) ButtonSegment(value: l, label: Text(l.label))],
-          selected: {progress.lang},
-          onSelectionChanged: (v) => progress.setLang(v.first),
-        ),
+        child: LangPicker(value: progress.lang, onChanged: progress.setLang),
       ),
     ]);
   }

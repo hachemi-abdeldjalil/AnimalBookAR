@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'l10n.dart';
+
 /// The app's look in one place: colours, card style, section headers and
 /// small building blocks shared by the welcome, bookshelf and parents screens.
 class AppColors {
@@ -449,6 +451,216 @@ class _ShineState extends State<Shine> with SingleTickerProviderStateMixin {
           });
         },
       ),
+    );
+  }
+}
+
+/// A book's (or a colour's) header gradient, the same on every screen.
+LinearGradient headerGradient(Color c) => LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color.lerp(c, Colors.white, 0.18)!, c, Color.lerp(c, Colors.black, 0.25)!],
+    );
+
+/// A sticker standing in a soft pool of light, on a coloured ground.
+class StickerSpot extends StatelessWidget {
+  const StickerSpot(this.asset, {super.key, required this.fallback, this.size = 160});
+  final String asset;
+  final String fallback; // the photo, if the sticker is missing
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(alignment: Alignment.center, children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(colors: [Colors.white.withOpacity(0.95), Colors.white.withOpacity(0.55)]),
+          ),
+          child: const SizedBox.expand(),
+        ),
+        Padding(
+          padding: EdgeInsets.all(size * 0.1),
+          child: Floating(
+            amount: size * 0.03,
+            child: Image.asset(asset,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => ClipOval(child: Image.asset(fallback, fit: BoxFit.cover))),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+/// A game's screen: a header in the game's colour with the title, a line of
+/// help and an optional extra row, then the game on a cream sheet over it.
+class GameScaffold extends StatelessWidget {
+  const GameScaffold(
+      {super.key, required this.title, required this.color, required this.child, this.hint, this.header, this.badge});
+  final String title;
+  final String? hint;
+  final Color color;
+  final Widget child;
+  final Widget? header;
+  final String? badge; // "3 / 10", "4 moves"
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.cream,
+      body: DecoratedBox(
+        decoration: BoxDecoration(gradient: headerGradient(color)),
+        child: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 16, 14),
+              child: Row(children: [
+                const BackButton(color: Colors.white),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(title,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800, height: 1.15)),
+                    if (hint != null)
+                      Text(hint!, style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.3)),
+                  ]),
+                ),
+                if (badge != null) ...[
+                  const SizedBox(width: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                    child: Text(badge!,
+                        textDirection: TextDirection.ltr, // "0 / 6" reads the same way in Arabic
+                        style: TextStyle(
+                            color: Color.lerp(color, Colors.black, 0.35), fontWeight: FontWeight.w800, fontSize: 14)),
+                  ),
+                ],
+              ]),
+            ),
+            if (header != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 14), child: header),
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                clipBehavior: Clip.antiAlias,
+                decoration: const BoxDecoration(
+                  color: AppColors.cream,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                ),
+                child: SafeArea(top: false, child: child),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// The end of a game: a trophy that pops in, how it went, the star won, and play again.
+class GameWon extends StatelessWidget {
+  const GameWon({super.key, required this.text, required this.button, required this.onAgain, this.buttonKey});
+  final Widget text;
+  final String button;
+  final VoidCallback onAgain;
+  final Key? buttonKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.6, end: 1),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutBack,
+          builder: (context, v, child) => Transform.scale(scale: v, child: child),
+          child: AppCard(
+            padding: const EdgeInsets.fromLTRB(28, 28, 28, 24),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                width: 128,
+                height: 128,
+                decoration: const BoxDecoration(color: AppColors.goldBg, shape: BoxShape.circle),
+                child: const Floating(child: Icon(Icons.emoji_events_rounded, size: 84, color: AppColors.gold)),
+              ),
+              const SizedBox(height: 18),
+              text,
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(color: AppColors.goldBg, borderRadius: BorderRadius.circular(20)),
+                child: const Text('+1 \u2605',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF8A5A00))),
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                key: buttonKey,
+                onPressed: onAgain,
+                icon: const Icon(Icons.replay_rounded),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.brandDark,
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                  textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                ),
+                label: Text(button),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The three languages as a sliding-pill choice.
+class LangPicker extends StatelessWidget {
+  const LangPicker(
+      {super.key, required this.value, required this.onChanged, this.short = false, this.keyPrefix = 'lang'});
+  final Lang value;
+  final void Function(Lang) onChanged;
+  final bool short; // EN / FR / \u0639 instead of the full names
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: AppColors.sand, borderRadius: BorderRadius.circular(16)),
+      child: Row(children: [
+        for (final l in Lang.values)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: value == l,
+              child: GestureDetector(
+                key: Key('$keyPrefix-${l.name}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChanged(l),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  constraints: const BoxConstraints(minHeight: 40),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: value == l ? Colors.white : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: value == l
+                        ? const [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))]
+                        : null,
+                  ),
+                  child: Text(short ? l.short : l.label,
+                      style:
+                          TextStyle(fontWeight: FontWeight.w700, color: value == l ? AppColors.ink : AppColors.muted)),
+                ),
+              ),
+            ),
+          ),
+      ]),
     );
   }
 }

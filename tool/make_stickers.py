@@ -12,6 +12,7 @@ import http.server
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import urllib.parse
 from pathlib import Path
@@ -73,7 +74,7 @@ def crop(f):
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    profile = ROOT / "tool" / ".chrome-profile-stickers"
+    profile = Path(tempfile.mkdtemp(prefix="stickers-"))  # its own, so several books can render at once
     query = f"?only={ONLY}" if ONLY else ""
     chrome = subprocess.Popen(
         [CHROME, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
@@ -81,7 +82,7 @@ def main():
          f"http://127.0.0.1:{server.server_address[1]}/__page{query}"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        if not done.wait(timeout=900):
+        if not done.wait(timeout=120):
             sys.exit("timed out")
     finally:
         chrome.terminate()

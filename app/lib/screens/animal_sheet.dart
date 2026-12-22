@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../animals.dart';
 import '../progress.dart';
 import '../speech.dart';
+import '../ui.dart';
 import 'page_screen.dart';
 
 /// Opens from the zoo path: the animal's photo, names, fact, the body parts
@@ -25,44 +26,31 @@ class AnimalSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: SizedBox(
-              height: 150,
-              child: Stack(fit: StackFit.expand, children: [
-                Image.asset(a.pageAsset, fit: BoxFit.cover, alignment: const Alignment(0, -0.62)),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0x00000000), Color(0x99000000)],
-                    ),
+          Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 12, 14),
+            decoration: BoxDecoration(gradient: headerGradient(a.color), borderRadius: BorderRadius.circular(26)),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(a.name(lang),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800, height: 1.1)),
+                  const SizedBox(height: 4),
+                  Text(others, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(s.page(a.page), style: const TextStyle(color: Colors.white, fontSize: 13)),
+                  const SizedBox(height: 10),
+                  IconButton.filled(
+                    key: const Key('speak-name'),
+                    tooltip: a.name(lang),
+                    onPressed: () => Speech.instance.say(a.name(lang), lang),
+                    style: IconButton.styleFrom(backgroundColor: Colors.white),
+                    icon: Icon(Icons.volume_up_rounded, color: Color.lerp(a.color, Colors.black, 0.25)),
                   ),
-                ),
-                PositionedDirectional(
-                  start: 14,
-                  bottom: 10,
-                  end: 14,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Flexible(
-                        child: Text(a.name(lang),
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800, height: 1.1)),
-                      ),
-                      IconButton(
-                        key: const Key('speak-name'),
-                        tooltip: a.name(lang),
-                        onPressed: () => Speech.instance.say(a.name(lang), lang),
-                        icon: const Icon(Icons.volume_up_rounded, color: Colors.white),
-                      ),
-                    ]),
-                    Text('$others · ${s.page(a.page)}', style: const TextStyle(color: Colors.white, fontSize: 13)),
-                  ]),
-                ),
-              ]),
-            ),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              StickerSpot(a.stickerAsset, fallback: a.thumbAsset, size: 150),
+            ]),
           ),
           const SizedBox(height: 12),
           Text(p.met(a.id) ? a.fact(lang) : s.notMet,

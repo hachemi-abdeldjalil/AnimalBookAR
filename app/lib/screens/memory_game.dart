@@ -7,7 +7,8 @@ import '../animals.dart';
 import '../l10n.dart';
 import '../progress.dart';
 import '../speech.dart';
-import 'home_screen.dart' show brand, ink;
+import '../ui.dart';
+import 'home_screen.dart' show ink;
 
 /// Memory: 6 pairs, each an animal photo and its name (in a language the
 /// child picks). Turn two cards; a match stays open and the name is said
@@ -87,58 +88,52 @@ class _MemoryGameState extends State<MemoryGame> {
   @override
   Widget build(BuildContext context) {
     final s = widget.progress.s;
-    return Scaffold(
-      appBar: AppBar(title: Text(s.memoryGame), backgroundColor: const Color(0xFFFFF8EF)),
-      body: SafeArea(
-        child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Row(children: [
+    final book = widget.progress.book;
+    return GameScaffold(
+      title: s.memoryGame,
+      hint: s.memoryHint(kind: book.kind),
+      color: book.color,
+      badge: '${_cards.where((c) => c.matched).length ~/ 2} / ${_cards.length ~/ 2}',
+      child: _won
+          ? GameWon(
+              buttonKey: const Key('memory-again'),
+              text: Text(s.movesWin(_moves),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: ink)),
+              button: s.playAgainBtn,
+              onAgain: () => setState(_deal),
+            )
+          : Column(children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Row(children: [
+                  Text(s.namesIn, style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: LangPicker(
+                        value: _wordLang,
+                        short: true,
+                        keyPrefix: 'names',
+                        onChanged: (l) => setState(() => _wordLang = l)),
+                  ),
+                ]),
+              ),
               Expanded(
-                  child: Text(s.memoryHint(kind: widget.progress.book.kind),
-                      style: const TextStyle(color: Color(0xFF666C8F)))),
-              Text('${s.namesIn} '),
-              SegmentedButton<Lang>(
-                showSelectedIcon: false,
-                segments: [for (final l in Lang.values) ButtonSegment(value: l, label: Text(l.short))],
-                selected: {_wordLang},
-                onSelectionChanged: (v) => setState(() => _wordLang = v.first),
+                // the 12 cards always fill the screen: no scrolling in the middle of a game
+                child: LayoutBuilder(builder: (context, box) {
+                  const pad = 14.0, gap = 10.0;
+                  final w = (box.maxWidth - 2 * pad - 2 * gap) / 3, h = (box.maxHeight - 2 * pad - 3 * gap) / 4;
+                  return GridView.count(
+                    padding: const EdgeInsets.all(pad),
+                    crossAxisCount: 3,
+                    mainAxisSpacing: gap,
+                    crossAxisSpacing: gap,
+                    childAspectRatio: w / h.clamp(80.0, w * 1.35),
+                    children: [for (var i = 0; i < _cards.length; i++) _cardView(_cards[i], i)],
+                  );
+                }),
               ),
             ]),
-          ),
-          Expanded(
-            child: _won
-                ? Center(
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.emoji_events_rounded, size: 90, color: Color(0xFFFFB81C)),
-                      Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Text(s.movesWin(_moves),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: ink)),
-                      ),
-                      const Text('+1 ★',
-                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFFFFB81C))),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        key: const Key('memory-again'),
-                        onPressed: () => setState(_deal),
-                        style: FilledButton.styleFrom(backgroundColor: brand),
-                        child: Text(s.playAgainBtn),
-                      ),
-                    ]),
-                  )
-                : GridView.count(
-                    padding: const EdgeInsets.all(12),
-                    crossAxisCount: 3,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: 0.82,
-                    children: [for (var i = 0; i < _cards.length; i++) _cardView(_cards[i], i)],
-                  ),
-          ),
-        ]),
-      ),
     );
   }
 
@@ -168,12 +163,14 @@ class _MemoryGameState extends State<MemoryGame> {
             },
           );
         },
-        layoutBuilder: (current, previous) => Stack(children: [...previous, if (current != null) current]),
+        layoutBuilder: (current, previous) =>
+            Stack(fit: StackFit.expand, children: [...previous, if (current != null) current]),
         child: Container(
           key: ValueKey(showing),
           decoration: BoxDecoration(
-            color: showing ? Colors.white : widget.progress.book.color,
-            borderRadius: BorderRadius.circular(16),
+            color: Colors.white,
+            gradient: showing ? null : headerGradient(widget.progress.book.color),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
                 color: c.matched ? const Color(0xFF22B07D) : (showing ? c.animal.color : Colors.white), width: 3),
             boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 6, offset: Offset(0, 3))],
@@ -181,6 +178,9 @@ class _MemoryGameState extends State<MemoryGame> {
           clipBehavior: Clip.antiAlias,
           child: !showing
               ? Center(
+                  child: CircleAvatar(
+                  radius: 30,
+                  backgroundColor: Colors.white.withOpacity(0.22),
                   child: Icon(
                       switch (widget.progress.book.kind) {
                         'vehicles' => Icons.directions_car_rounded,
@@ -192,7 +192,8 @@ class _MemoryGameState extends State<MemoryGame> {
                         _ => Icons.pets_rounded,
                       },
                       color: Colors.white,
-                      size: 40))
+                      size: 36),
+                ))
               : c.isPhoto
                   ? Image.asset(c.animal.thumbAsset, fit: BoxFit.cover)
                   : Center(
