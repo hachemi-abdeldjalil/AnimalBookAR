@@ -1,0 +1,144 @@
+/* Yalla Book's colours: the orange of the app icon and the site's cream, with dark ink for contrast. */
+:root {
+  --bg: #fff8ef;
+  --ink: #1f2340;
+  --muted: #5d6280;
+  --line: #f0e2cf;
+  --soft: #ffffff;
+  --link: #c43d12;
+  --band-bg: radial-gradient(110% 90% at 85% 0%, #ffc47e 0%, #f7a051 45%, #ef7f35 100%);
+  --band-ink: #2b1306;
+  --band-muted: #4f240c;
+  --button: #2b1306;
+  --button-ink: #ffffff;
+  --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --shot-height: 460px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161c;
+    --ink: #f3f1ec;
+    --muted: #b9b6c8;
+    --line: #34303f;
+    --soft: #211f28;
+    --link: #ff8a5c;
+  }
+}
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--text); }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; }
+
+/* The coloured band: top bar and hero. */
+.band {
+  background: var(--band-bg);
+  color: var(--band-ink);
+  overflow: hidden;
+}
+.top {
+  max-width: 1080px; margin: 0 auto; padding: 18px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.app { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 700 19px/1 var(--display); }
+.app img { width: 32px; height: 32px; border-radius: 8px; }
+.by { display: inline-flex; align-items: center; gap: 6px; color: var(--band-muted); text-decoration: none; font-size: 14px; }
+.by img { width: 14px; height: 18px; }
+.by b { color: var(--band-ink); font: 500 15px var(--mono); }
+.by:hover b { text-decoration: underline; }
+
+.hero { max-width: 1080px; margin: 0 auto; padding: 40px 20px 0; display: grid; gap: 48px; }
+.hero h1 { margin: 0; font: 800 clamp(42px, 6.4vw, 68px)/1.02 var(--display); letter-spacing: -0.02em; }
+.lede { margin: 20px 0 0; max-width: 32em; font-size: 19px; color: var(--band-muted); }
+.cta {
+  display: inline-block; margin-top: 30px; padding: 15px 26px; border-radius: 999px;
+  background: var(--button); color: var(--button-ink); font-weight: 700; text-decoration: none;
+  transition: transform 0.15s ease-out;
+}
+.cta:hover { transform: translateY(-1px); }
+.cta:active { transform: scale(0.98); }
+.cta:focus-visible { outline: 3px solid var(--band-ink); outline-offset: 3px; }
+.meta { margin: 14px 0 0; font-size: 14px; color: var(--band-muted); }
+
+/* A phone (or window) that rises out of the band's lower edge. */
+.device { justify-self: center; align-self: end; line-height: 0; }
+.phone {
+  width: min(300px, 72vw); height: 520px; overflow: hidden;
+  border: 10px solid #0a0f0d; border-bottom: 0; border-radius: 46px 46px 0 0;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+}
+.phone img { width: 100%; height: auto; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.15fr 0.85fr; padding-top: 56px; }
+  .hero .copy { padding-bottom: 96px; align-self: center; }
+}
+
+/* A Mac window under the headline instead of a phone beside it. */
+.hero.wide { grid-template-columns: 1fr; gap: 40px; }
+.hero.wide .copy { padding-bottom: 0; }
+.window { width: min(100%, 980px); }
+.window img { width: 100%; height: auto; border-radius: 16px 16px 0 0; }
+
+/* Two buttons side by side, and a label for an app that is not out yet. */
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ctas .cta { margin-top: 0; }
+.cta.alt { background: transparent; color: var(--band-ink); box-shadow: inset 0 0 0 2px currentColor; }
+span.cta { cursor: default; }
+span.cta:hover { transform: none; }
+
+/* Store screenshots, swiped sideways. */
+.shots {
+  max-width: 1080px; margin: 0 auto; padding: 40px 20px 8px;
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.shots img {
+  flex: none; height: var(--shot-height); width: auto; border-radius: 22px;
+  scroll-snap-align: start; border: 1px solid var(--line);
+}
+
+.section { max-width: 1080px; margin: 0 auto; padding: 72px 20px 0; }
+.section > h2, .pair h2, .help > h2 {
+  margin: 0 0 24px; font: 800 clamp(28px, 4vw, 40px)/1.1 var(--display); letter-spacing: -0.01em;
+}
+.features {
+  display: grid; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+}
+.features > div { background: var(--bg); padding: 24px; }
+.features h3 { margin: 0 0 6px; font: 700 19px/1.3 var(--display); }
+.features p { margin: 0; color: var(--muted); font-size: 16px; }
+@media (min-width: 700px) { .features { grid-template-columns: repeat(3, 1fr); } }
+
+.pair { max-width: 1080px; margin: 0 auto; padding: 20px 20px 0; display: grid; gap: 20px; }
+.pair > div { background: var(--soft); border-radius: 22px; padding: 28px; }
+.pair h2 { font-size: 28px; margin-bottom: 16px; }
+.pair ul { margin: 0; padding-left: 20px; }
+.pair li + li { margin-top: 8px; }
+.price { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 16px; }
+.price b { display: block; color: var(--ink); font: 800 30px/1.1 var(--display); }
+.price span { font-size: 15px; color: var(--muted); }
+.pair .note { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+@media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; } }
+
+.help { max-width: 720px; margin: 0 auto; padding: 88px 20px 0; }
+.help h3 { margin: 36px 0 8px; font: 700 21px/1.3 var(--display); }
+
+.foot {
+  max-width: 1080px; margin: 88px auto 0; padding: 24px 20px 40px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; color: var(--muted); font-size: 14px;
+}
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.foot .by { color: var(--muted); }
+.foot .by b { color: var(--ink); }
+
+/* The privacy policy page. */
+.doc { max-width: 680px; margin: 0 auto; padding: 48px 20px; }
+.doc > header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+.doc > header img { width: 72px; height: 72px; border-radius: 16px; }
+.doc h1 { margin: 0; font: 800 30px/1.2 var(--display); }
+.doc h2 { margin-top: 32px; font: 700 21px/1.3 var(--display); }
+.doc p.sub { margin: 4px 0 0; color: var(--muted); }
+.doc footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
